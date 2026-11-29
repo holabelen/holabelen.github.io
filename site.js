@@ -220,7 +220,7 @@
 
   /* ---------- 10b. sobre mí: escalera, etiqueta que se pega y currículum que se despliega ---------- */
   if(!reduce&&'IntersectionObserver' in window){
-    var yo=document.querySelectorAll('.yo-azul, .tag, .pliegos');
+    var yo=document.querySelectorAll('.yo-azul, .holatag, .pliegos');
     if(yo.length){
       document.documentElement.classList.add('js-yo');
       [].forEach.call(document.querySelectorAll('.pliegos>li'),function(li,i){li.style.setProperty('--n',i)});

@@ -364,11 +364,11 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 .info .about .big{color:var(--negro);margin:0 0 30px;font-size:clamp(26px,2.6vw,40px);line-height:1.18;font-weight:500;letter-spacing:-.015em;max-width:22ch}
 .info .about p{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:46ch;color:var(--gris)}
 /* etiqueta "HOLA me llamo" */
-.tag{position:relative;z-index:2;width:min(100%,400px);aspect-ratio:1.55;margin:-170px 0 64px 8px;display:grid;grid-template-rows:auto 1fr 24px;background:#F7F7F9;border-radius:18px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(14,14,14,.18),0 22px 40px -20px rgba(14,14,14,.45)}
-.tag-top{background:var(--azul);color:var(--blanco);text-align:center;padding:14px 10px 10px;font-size:clamp(14px,1.35vw,19px);font-weight:700;font-stretch:112%;line-height:1}
-.tag-top b{display:block;font-size:clamp(44px,4.8vw,72px);line-height:.92;font-weight:800;font-stretch:125%;letter-spacing:-.01em;margin-bottom:4px}
-.tag-nombre{display:grid;place-items:center;font-family:"Belen Manuscrita",cursive;font-size:clamp(60px,6.6vw,104px);line-height:1;color:var(--negro);transform:rotate(-2deg)}
-.tag-pie{background:var(--azul)}
+.holatag{position:relative;z-index:2;width:min(100%,400px);aspect-ratio:1.55;margin:-170px 0 64px 8px;display:grid;grid-template-rows:auto 1fr 24px;background:#F7F7F9;border-radius:18px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(14,14,14,.18),0 22px 40px -20px rgba(14,14,14,.45)}
+.holatag-top{background:var(--azul);color:var(--blanco);text-align:center;padding:14px 10px 10px;font-size:clamp(14px,1.35vw,19px);font-weight:700;font-stretch:112%;line-height:1}
+.holatag-top b{display:block;font-size:clamp(44px,4.8vw,72px);line-height:.92;font-weight:800;font-stretch:125%;letter-spacing:-.01em;margin-bottom:4px}
+.holatag-nombre{display:grid;place-items:center;font-family:"Belen Manuscrita",cursive;font-size:clamp(60px,6.6vw,104px);line-height:1;color:var(--negro);transform:rotate(-2deg)}
+.holatag-pie{background:var(--azul)}
 /* currículum plegado en acordeón */
 .pliegos{list-style:none;margin:56px 0 0;padding:0;perspective:1400px;filter:drop-shadow(0 22px 26px rgba(14,14,14,.14))}
 .pliegos>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:26px 28px 28px;background:linear-gradient(180deg,#FFFFFF 0%,#EEEEF3 100%);transform-origin:50% 0;transform:translateX(-7px)}
@@ -391,8 +391,8 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 /* animaciones (solo con JS y sin movimiento reducido) */
 .js-yo .escalera span{opacity:0;transform:translateY(.35em);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*110ms)}
 .js-yo .yo-azul.dentro .escalera span{opacity:1;transform:none}
-.js-yo .tag{opacity:0;transform:translateY(-40px) rotate(-14deg) scale(1.08);transition:opacity .35s,transform .7s cubic-bezier(.3,1.5,.5,1)}
-.js-yo .tag.dentro{opacity:1;transform:rotate(-4deg)}
+.js-yo .holatag{opacity:0;transform:translateY(-40px) rotate(-14deg) scale(1.08);transition:opacity .35s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.js-yo .holatag.dentro{opacity:1;transform:rotate(-4deg)}
 .js-yo .pliegos>li{transform:translateX(-7px) rotateX(-88deg);transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n)*120ms)}
 .js-yo .pliegos>li:nth-child(even){transform:translateX(7px) rotateX(88deg)}
 .js-yo .pliegos.dentro>li{transform:translateX(-7px)}
@@ -404,7 +404,7 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
   .yo-cuerpo{grid-template-columns:1fr;gap:0;padding-block:64px 90px}
   .info .me{grid-column:1;position:relative;top:auto;width:min(82%,420px)}
   .info .about{grid-column:1}
-  .tag{width:min(84%,340px);margin:-90px 0 48px auto}
+  .holatag{width:min(84%,340px);margin:-90px 0 48px auto}
   .pliegos>li{padding:22px 20px 24px;grid-template-columns:34px 1fr}
 }
 
@@ -449,8 +449,8 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
   .yo-cuerpo{break-before:page;grid-template-columns:repeat(12,1fr);gap:6mm;height:210mm;padding-block:14mm 0}
   .info .me{position:relative;top:auto;grid-column:1/6;width:100%;height:auto;max-height:180mm}
   .info .about{grid-column:6/13;padding-left:4mm}
-  .tag{margin:0 0 5mm 3mm;width:62mm;opacity:1!important;transform:rotate(-4deg)!important}
-  .tag-top b{font-size:30pt} .tag-top{font-size:9pt;padding:3mm 2mm 2mm} .tag-nombre{font-size:40pt} .tag{grid-template-rows:auto 1fr 5mm}
+  .holatag{margin:0 0 5mm 3mm;width:62mm;opacity:1!important;transform:rotate(-4deg)!important}
+  .holatag-top b{font-size:30pt} .holatag-top{font-size:9pt;padding:3mm 2mm 2mm} .holatag-nombre{font-size:40pt} .holatag{grid-template-rows:auto 1fr 5mm}
   .info .about .big{font-size:15pt;margin-bottom:3mm;max-width:none} .info .about p{font-size:10pt;margin-bottom:3mm}
   .pliegos{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;filter:none}
   .pliegos>li{padding:3.5mm 5mm;grid-template-columns:8mm 1fr;transform:none!important;border:0}
