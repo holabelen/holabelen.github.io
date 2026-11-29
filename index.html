@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
 <link rel="preload" href="fonts/belen-manuscrita.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261129h">
+<link rel="stylesheet" href="site.css?v=20261129o">
 
 <a class="skip" href="#trabajo">Saltar al trabajo</a>
 <header class="site-head">
@@ -41,25 +41,22 @@
 
 <!-- ================= HOME ================= -->
 <div id="home">
-  <section class="saludo" aria-label="Portada">
+  <section class="saludo cartel-hero" aria-label="Portada">
     <div class="saludo-sticky">
       <h1 class="sr">Hola, soy Belén Pérez, diseñadora gráfica</h1>
-      <div class="lockup" aria-hidden="true">
-        <div class="bw">
-          <div class="words">
-          <img class="w" src="img/marca/hola-blanco.svg" alt="" width="374" height="180">
-          <span class="w" lang="ca">Bon dia</span>
-          <span class="w" lang="en">Hello</span>
-          <span class="w" lang="fr">Bonjour</span>
-          </div>
-          <img class="belen" src="img/marca/belen-blanco.svg" alt="" width="422" height="97">
-        </div>
-        <span class="dg">diseño gráfico</span>
-      </div>
-      <p class="langs" aria-hidden="true"><span>castellano</span><span>valencià</span><span>english</span><span>français</span></p>
+      <article class="cartel">
+        <span class="celo celo-a" aria-hidden="true"></span><span class="celo celo-b" aria-hidden="true"></span>
+        <p class="cartel-kicker">Oye, tú, que estás viendo portfolios</p>
+        <p class="cartel-big">Se busca<br>estudio</p>
+        <p class="cartel-sub">Diseñadora gráfica en último curso busca prácticas en Alicante o Murcia para el curso 2026/27.</p>
+        <img class="cartel-logo" src="img/marca/logo-azul.svg" alt="Hola Belén, diseño gráfico" width="339" height="160">
+        <p class="cartel-bar">Identidad · Editorial · Redes · Packaging</p>
+        <p class="cartel-tear" aria-hidden="true">Arranca una ↓</p>
+        <div class="tiras"><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button><button type="button" class="tira" aria-label="Copiar mi email" data-ok="Email copiado"><span>perez_belen@esdorihuela.com</span></button></div>
+        <p class="cartel-ok" role="status" aria-live="polite"></p>
+      </article>
       <div class="hero-intro">
         <p>Soy Belén Pérez, diseñadora gráfica en Orihuela. Hago identidades, piezas editoriales y comunicación para redes.</p>
-        <p class="status">Busco prácticas en Alicante y Murcia, curso 2026/27</p>
         <a class="btn" href="#trabajo">Ver trabajo <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -73,8 +70,9 @@
       <li><a href="#metropoli" data-img="img/metropoli-herb-lubalin.webp"><span class="t">Metropoli</span><span class="d">Editorial</span><span class="k">Académico</span><span class="y">2025</span></a></li>
       <li><a href="#mayte" data-img="img/mayte-papeleria.webp"><span class="t">Peluquería Mayte</span><span class="d">Identidad y packaging</span><span class="k">Cliente real</span><span class="y"></span></a></li>
       <li><a href="#stussy-aero" data-img="img/stussy-aero-apertura.webp"><span class="t">Stüssy Aero</span><span class="d">Web</span><span class="k">Especulativo</span><span class="y">2025/26</span></a></li>
-      <li><a href="#stussy-grunge" data-img="img/stussy-grunge-productos.webp"><span class="t">Stüssy Grunge</span><span class="d">Web</span><span class="k">Especulativo</span><span class="y">2025/26</span></a></li>
+      <li><a href="#stussy-grunge" data-img="img/stussy-grunge-hero.webp"><span class="t">Stüssy Grunge</span><span class="d">Web</span><span class="k">Especulativo</span><span class="y">2025/26</span></a></li>
       <li><a href="#senaletica" data-img="img/senaletica-fachada.webp"><span class="t">Señalética</span><span class="d">Pictogramas</span><span class="k">Académico</span><span class="y"></span></a></li>
+      <li><a href="#pictogramas" data-img="img/picto-open-grid.webp"><span class="t">Pictogramas sanitarios</span><span class="d">Pictogramas e interfaz</span><span class="k">Académico</span><span class="y">2026</span></a></li>
       <li><a href="#cometas" data-img="img/cometas-cartel-pared.webp"><span class="t">Cometas</span><span class="d">Cartel e identidad</span><span class="k">Académico</span><span class="y">2025</span></a></li>
     </ol>
   </section>
@@ -119,14 +117,18 @@
       <div class="cap"><h3>Stüssy Aero</h3><div><p>Tienda online especulativa de Stüssy con la estética Frutiger Aero de los 2000.</p><span class="more">Ver proyecto</span></div></div>
     </a>
     <a class="proj right" href="#stussy-grunge">
-      <figure data-cta="Ver proyecto"><img width="1217" height="1378" src="img/stussy-grunge-productos.webp" alt="Collage rojo y negro de productos de la dirección Grunge" style="object-position:50% 30%" loading="lazy"></figure>
+      <figure data-cta="Ver proyecto"><img width="1600" height="1000" src="img/stussy-grunge-hero.webp" alt="Cabecera de la home Grunge: skater recortado sobre el logotipo de Stüssy" loading="lazy"></figure>
       <div class="cap"><h3>Stüssy Grunge</h3><div><p>La misma tienda convertida en un fanzine de papel rasgado, en rojo y negro.</p><span class="more">Ver proyecto</span></div></div>
     </a>
     <a class="proj left" href="#senaletica">
       <figure data-cta="Ver proyecto"><img width="2000" height="1333" src="img/senaletica-fachada.webp" alt="Banderola de producción audiovisual en una fachada de hormigón" loading="lazy"></figure>
       <div class="cap"><h3>Señalética</h3><div><p>Pictogramas para aulas, servicios y zonas comunes, aplicados en soporte real.</p><span class="more">Ver proyecto</span></div></div>
     </a>
-    <a class="proj right" href="#cometas">
+    <a class="proj right" href="#pictogramas">
+      <figure data-cta="Ver proyecto"><img width="1200" height="1260" src="img/picto-open-grid.webp" alt="Los 16 pictogramas del sistema sanitario en una cuadrícula" loading="lazy"></figure>
+      <div class="cap"><h3>Pictogramas sanitarios</h3><div><p>Dieciséis pictogramas para que paciente y personal sanitario se entiendan sin idioma común.</p><span class="more">Ver proyecto</span></div></div>
+    </a>
+    <a class="proj left" href="#cometas">
       <figure data-cta="Ver proyecto"><img width="2400" height="1745" src="img/cometas-cartel-pared.webp" alt="Cartel de Cometas pegado en una pared desconchada" loading="lazy"></figure>
       <div class="cap"><h3>Cometas</h3><div><p>Cartel e identidad para una propuesta de exposición en Las Cigarreras, Alicante.</p><span class="more">Ver proyecto</span></div></div>
     </a>
@@ -153,11 +155,11 @@
     <div class="wrap">
       <img class="mano" src="img/marca/mano-disenemos-blanco.svg" alt="¡Diseñemos juntos!" width="265" height="53">
       <p>¿Buscas a alguien en prácticas para tu estudio? Escríbeme.</p>
-      <a class="mail" href="mailto:blnn.przinfo@gmail.com">blnn.przinfo@gmail.com</a>
+      <a class="mail" href="mailto:perez_belen@esdorihuela.com">perez_belen@esdorihuela.com</a>
       <ul class="social" aria-label="Contacto">
         <li><a href="https://www.linkedin.com/in/belnprez"><img src="img/marca/mano-in-blanco.svg" alt="LinkedIn" width="31" height="26"></a></li>
         <li><a href="https://www.behance.net/belnprez11" class="be" aria-label="Behance">Bē</a></li>
-        <li><a href="mailto:blnn.przinfo@gmail.com"><img src="img/marca/mano-sobre-blanco.svg" alt="Email" width="31" height="22"></a></li>
+        <li><a href="mailto:perez_belen@esdorihuela.com"><img src="img/marca/mano-sobre-blanco.svg" alt="Email" width="31" height="22"></a></li>
       </ul>
       <img class="simbolo" src="img/marca/simbolo-blanco.svg" alt="" width="153" height="153" aria-hidden="true">
     </div>
@@ -278,6 +280,7 @@
   <section class="case-text wrap">
     <p class="lead" data-revela>Una revista de tendencias de diseño que dedica sus interiores a Herb Lubalin y David Carson, y los maqueta con las reglas de cada uno.</p>
     <div class="body">
+        <p>Ejercicio de segundo curso (2024/25): diseñar una revista de tendencias de diseño desde cero, con cabecera, sumario, interiores y portada. Elegí dedicarla a Herb Lubalin y David Carson, dos maneras opuestas de romper la tipografía, y escribí yo los textos.</p>
         <p>Diseñé la cabecera, el sumario y los interiores. El sumario son siete cuartos de círculo que giran por el pliego, uno por sección, en rojo y negro. Hice también una versión a dos tintas.</p>
         <p>Para la portada planteé seis propuestas sobre el caso Bretón. Fotografía de prensa llevada a una tinta, aspas y diana en rojo, y una sopa de letras con los adjetivos que usaron los periódicos.</p>
         <p>Los interiores cambian de registro según de quién hablan. Las páginas de Lubalin y Ginzburg recorren Eros, Fact, Avant Garde y Moneysworth con titulares apretados y letras que se pisan. Las de Carson rompen la retícula y ensucian la imagen, como hacía él en Ray Gun.</p>
@@ -286,24 +289,9 @@
   </section>
 
   <section class="plates" aria-label="Imágenes del proyecto">
+    <div class="flipwrap"><div class="flip-head"><h2>Hojea la revista</h2><p>Pasa las páginas con las flechas, el teclado o tocando el borde de la página.</p></div><div class="flip" data-flip data-names="Portada|Sumario|Sumario|Lubalin y Ginzburg|Lubalin y Ginzburg|Fact y Avant Garde|Fact y Avant Garde|Herb Lubalin y Moneysworth|Herb Lubalin y Moneysworth|David Carson|David Carson|Contraportada" tabindex="0" role="region" aria-label="Revista Metropoli, hojeable"><div class="book"><div class="leaf" style="--k:0"><div class="pg f"><img src="img/revista/p00.webp" alt="Portada" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p01.webp" alt="Sumario" width="1056" height="1500" loading="lazy"></div></div><div class="leaf" style="--k:1"><div class="pg f"><img src="img/revista/p02.webp" alt="Sumario" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p03.webp" alt="Lubalin y Ginzburg" width="1056" height="1500" loading="lazy"></div></div><div class="leaf" style="--k:2"><div class="pg f"><img src="img/revista/p04.webp" alt="Lubalin y Ginzburg" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p05.webp" alt="Fact y Avant Garde" width="1056" height="1500" loading="lazy"></div></div><div class="leaf" style="--k:3"><div class="pg f"><img src="img/revista/p06.webp" alt="Fact y Avant Garde" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p07.webp" alt="Herb Lubalin y Moneysworth" width="1056" height="1500" loading="lazy"></div></div><div class="leaf" style="--k:4"><div class="pg f"><img src="img/revista/p08.webp" alt="Herb Lubalin y Moneysworth" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p09.webp" alt="David Carson" width="1056" height="1500" loading="lazy"></div></div><div class="leaf" style="--k:5"><div class="pg f"><img src="img/revista/p10.webp" alt="David Carson" width="1056" height="1500" loading="lazy"></div><div class="pg b"><img src="img/revista/p11.webp" alt="Contraportada" width="1056" height="1500" loading="lazy"></div></div></div></div><div class="flip-ui"><button type="button" class="flip-prev" aria-label="Página anterior">←</button><p class="flip-where" aria-live="polite"></p><button type="button" class="flip-next" aria-label="Página siguiente">→</button></div></div>
     <div class="covers"><img width="1029" height="1500" src="img/metropoli-portada-1.webp" alt="Portada El odio con tres franjas de miradas a una tinta" loading="lazy"><img width="1029" height="1500" src="img/metropoli-portada-2.webp" alt="Portada El caso Bretón con la cabecera sobre dos franjas" loading="lazy"><img width="1029" height="1500" src="img/metropoli-portada-3.webp" alt="Portada El odio con la cara recortada y dos aspas rojas" loading="lazy"><img width="1029" height="1500" src="img/metropoli-portada-4.webp" alt="Portada con la fotografía de la detención y una diana roja" loading="lazy"><img width="1029" height="1500" src="img/metropoli-portada-5.webp" alt="Portada con una sopa de letras de los adjetivos de la prensa" loading="lazy"><img width="1029" height="1500" src="img/metropoli-portada-6.webp" alt="Contraportada con la lista de adjetivos y el nombre en vertical" loading="lazy"></div>
     <div class="plate"><img width="2400" height="1697" src="img/metropoli-sumario.webp" alt="Pliego del sumario con siete cuartos de círculo rojos" loading="lazy"></div>
-    <div class="duo pages">
-      <img width="1689" height="2400" src="img/metropoli-herb-lubalin.webp" alt="Apertura del reportaje sobre Herb Lubalin" loading="lazy">
-      <img width="1689" height="2400" src="img/metropoli-lubalin-ginzburg.webp" alt="Página sobre la colaboración de Lubalin y Ginzburg" loading="lazy">
-    </div>
-    <div class="duo pages">
-      <img width="1689" height="2400" src="img/metropoli-eros.webp" alt="Página sobre la revista Eros, de 1962" loading="lazy">
-      <img width="1689" height="2400" src="img/metropoli-fact.webp" alt="Página sobre las revistas Fact y Avant Garde con papel rasgado" loading="lazy">
-    </div>
-    <div class="duo pages">
-      <img width="1689" height="2400" src="img/metropoli-moneysworth.webp" alt="Página sobre la revista Moneysworth" loading="lazy">
-      <img width="1689" height="2400" src="img/metropoli-avant-garde.webp" alt="Página sobre la labor de Lubalin en Avant Garde" loading="lazy">
-    </div>
-    <div class="duo pages">
-      <img width="1689" height="2400" src="img/metropoli-carson.webp" alt="Página sobre David Carson con portadas de Ray Gun" loading="lazy">
-      <img width="1689" height="2400" src="img/metropoli-carson-legado.webp" alt="Página roja sobre el legado de David Carson" loading="lazy">
-    </div>
     <div class="plate"><img width="2400" height="1697" src="img/metropoli-mockup.webp" alt="Pliego impreso con el texto Diseño en transformación y el sumario a color" loading="lazy"></div>
   </section>
 
@@ -387,7 +375,7 @@
   <section class="plates" aria-label="Imágenes del proyecto">
     <div class="plate"><img width="2400" height="1350" src="img/stussy-aero-moodboard.webp" alt="Moodboard Frutiger Aero con degradados, burbujas y pantallas de los 2000" loading="lazy"></div>
     <div class="plate"><img width="2400" height="1350" src="img/stussy-aero-wireframe.webp" alt="Wireframe de la dirección Aero" loading="lazy"></div>
-    <div class="plate web" style="background:#74F0FA"><img width="928" height="2400" src="img/stussy-aero-web.webp" alt="Página completa de la dirección Aero" loading="lazy"></div>
+    <div class="plate web" style="background:#74F0FA"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>stussy.com</span></div><div class="view" tabindex="0" role="region" aria-label="Home de la dirección Aero. Se recorre sola. Desliza dentro para moverte tú."><img width="1600" height="4137" src="img/stussy-aero-home.webp" alt="Home completa de la dirección Aero" loading="lazy"></div></figure><p class="hint">Pasa el ratón o desliza dentro de la ventana para recorrer la home.</p></div>
     <div class="quad sq">
       <img width="1024" height="1024" src="img/stussy-burbuja-chaqueta.webp" alt="Chaqueta varsity dentro de una burbuja" loading="lazy">
       <img width="1024" height="1024" src="img/stussy-burbuja-camiseta.webp" alt="Camiseta azul dentro de una burbuja" loading="lazy">
@@ -404,7 +392,7 @@
 <!-- ================= PROYECTO: STÜSSY GRUNGE ================= -->
 <div id="stussy-grunge" class="case" hidden>
   <section class="open two" aria-label="Apertura del proyecto">
-    <img loading="lazy" width="1217" height="1378" src="img/stussy-grunge-productos.webp" alt="Dirección Grunge: collage rojo y negro con productos">
+    <img loading="lazy" width="1600" height="1000" src="img/stussy-grunge-hero.webp" alt="Cabecera de la home Grunge con el skater y el logotipo">
     <img loading="lazy" width="2400" height="1350" src="img/stussy-grunge-moodboard.webp" alt="Moodboard grunge con fanzines, carteles y tipografía expresiva" style="object-position:70% 50%">
     <span class="corner bl">Stüssy Grunge</span>
     <span class="corner br">web · proyecto especulativo</span>
@@ -427,8 +415,8 @@
   <section class="plates" aria-label="Imágenes del proyecto">
     <div class="plate"><img width="2400" height="1350" src="img/stussy-grunge-moodboard.webp" alt="Moodboard grunge con fanzines, carteles y tipografía expresiva" loading="lazy"></div>
     <div class="plate"><img width="2400" height="1350" src="img/stussy-grunge-wireframe.webp" alt="Wireframe de la dirección Grunge" loading="lazy"></div>
-    <div class="plate web" style="background:#0E0E0E"><img width="923" height="2400" src="img/stussy-grunge-web.webp" alt="Página completa de la dirección Grunge" loading="lazy"></div>
-    <div class="plate panel dark"><img width="1217" height="1378" src="img/stussy-grunge-productos.webp" alt="Collage de productos de la dirección Grunge" loading="lazy"></div>
+    <div class="plate web dark" style="background:#0E0E0E"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>stussy.com</span></div><div class="view" tabindex="0" role="region" aria-label="Home de la dirección Grunge. Se recorre sola. Desliza dentro para moverte tú."><img width="1600" height="4160" src="img/stussy-grunge-home.webp" alt="Home completa de la dirección Grunge" loading="lazy"></div></figure><p class="hint">Pasa el ratón o desliza dentro de la ventana para recorrer la home.</p></div>
+    <div class="plate"><img width="1600" height="1350" src="img/stussy-grunge-best.webp" alt="Módulo de más vendidos con precios en estrellas rojas" loading="lazy"></div>
     <div class="plate"><img width="2400" height="1350" src="img/stussy-grunge-color.webp" alt="Gama cromática de la dirección Grunge: rojo, negro y blanco" loading="lazy"></div>
   </section>
 
@@ -479,6 +467,65 @@
     <div class="plate"><img width="2000" height="1333" src="img/senaletica-fachada.webp" alt="Banderola de producción audiovisual en fachada" loading="lazy"></div>
   </section>
 
+  <a class="next" href="#pictogramas"><span class="wrap"><span>Siguiente proyecto</span><b>Pictogramas sanitarios</b></span></a>
+  <footer class="wrap"><span>© 2026 Belén Pérez</span><a href="#info">Sobre mí</a><span>Vega Baja, Alicante</span></footer>
+</div>
+
+<!-- ================= PROYECTO: PICTOGRAMAS ================= -->
+<div id="pictogramas" class="case" hidden>
+  <section class="open two" aria-label="Apertura del proyecto">
+    <img loading="lazy" width="1200" height="1260" src="img/picto-open-grid.webp" alt="Los 16 pictogramas del sistema en una cuadrícula">
+    <img loading="lazy" width="1495" height="1107" src="img/picto-open-app.webp" alt="Pantalla de la app en una tablet: el paciente marca dónde le duele y cuánto" style="object-fit:contain;background:#fff;padding:6%">
+    <span class="corner bl">Pictogramas sanitarios</span>
+    <span class="corner br">pictogramas · app</span>
+  </section>
+
+  <header class="case-head wrap">
+    <h1>Pictogramas sanitarios</h1>
+    <dl class="meta" aria-label="Datos del proyecto"><div><dt>Tipo</dt><dd>Académico</dd></div><div><dt>Disciplinas</dt><dd>Pictogramas e interfaz</dd></div><div><dt>Año</dt><dd>2026</dd></div><div><dt>Test</dt><dd>19 personas, ISO 9186</dd></div></dl>
+  </header>
+
+  <section class="case-text wrap">
+    <p class="lead" data-revela>Dieciséis pictogramas para una tablet de urgencias, para que paciente y personal sanitario se entiendan sin idioma común y sin texto.</p>
+    <div class="body">
+        <p>Los dibujé sobre una retícula de 48 × 48 px con trazo de 4 px. El paciente va en casilla cuadrada y el profesional en redonda, así se ve quién habla. El naranja solo aparece en el dato crítico: fiebre, urgencia, falta de aire, sangre y prohibición.</p>
+        <p>Los probé con 19 personas sin explicación previa, con el umbral de la norma ISO 9186. Diez de dieciséis lo superaron a la primera. Rediseñé los siete más flojos y los volví a probar. Cerré con la app en cuatro pantallas, sin una sola palabra.</p>
+      <p class="credit">Proyecto académico, EASDO · Profesora: Neus Argudo Esteve</p>
+    </div>
+  </section>
+
+  <section class="quiz wrap" data-quiz data-base="img/picto/" aria-labelledby="quiz-t">
+    <div class="quiz-head">
+      <h2 id="quiz-t">¿Lo entenderías sin texto?</h2>
+      <p>Haz el mismo test que pasaron 19 personas. Te enseño un pictograma y eliges qué significa. Al final comparas tu resultado con el suyo.</p>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-pic"><img alt="" width="48" height="48"></div>
+      <div class="quiz-body">
+        <p class="quiz-n"></p>
+        <div class="quiz-ops" role="group" aria-label="Opciones"></div>
+        <p class="quiz-res" role="status" aria-live="polite"></p>
+        <button type="button" class="btn quiz-next" hidden>Siguiente <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="plates" aria-label="Imágenes del proyecto">
+    <div class="plate"><img width="2400" height="1350" src="img/picto-sistema.webp" alt="Los 16 pictogramas dentro del mismo margen" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-paciente-profesional.webp" alt="Casilla cuadrada para el paciente y redonda para el profesional" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-reticula.webp" alt="Retícula de construcción de 48 × 48 px con keylines" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-evolucion.webp" alt="Evolución de los 16 pictogramas del boceto a la versión testada" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-test.webp" alt="Resultados del test: 10 de 16 se entienden solos" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-cambios.webp" alt="Los siete pictogramas cambiados a partir del test" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-naranja.webp" alt="El naranja solo marca el dato clínico crítico" loading="lazy"></div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-tamanos.webp" alt="Pictogramas legibles a 48, 32 y 24 px en positivo y negativo" loading="lazy"></div>
+    <div class="duo pages">
+      <img width="2400" height="1350" src="img/picto-app-1.webp" alt="Pantalla 1 de la app: el paciente señala dónde le duele" loading="lazy">
+      <img width="2400" height="1350" src="img/picto-app-3.webp" alt="Pantalla 3 de la app: el profesional ve el resumen" loading="lazy">
+    </div>
+    <div class="plate"><img width="2400" height="1350" src="img/picto-casilla.webp" alt="Estados de una casilla al tocarla" loading="lazy"></div>
+  </section>
+
   <a class="next" href="#cometas"><span class="wrap"><span>Siguiente proyecto</span><b>Cometas</b></span></a>
   <footer class="wrap"><span>© 2026 Belén Pérez</span><a href="#info">Sobre mí</a><span>Vega Baja, Alicante</span></footer>
 </div>
@@ -526,4 +573,4 @@
   <footer class="wrap"><span>© 2026 Belén Pérez</span><a href="#info">Sobre mí</a><span>Vega Baja, Alicante</span></footer>
 </div>
 
-<script src="site.js?v=20261129h"></script>
+<script src="site.js?v=20261129o"></script>

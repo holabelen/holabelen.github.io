@@ -162,7 +162,7 @@
   /* la imagen del visor se crea al abrirlo, para no dejar una imagen vacía en la página */
   function visorImg(){var v=lb.querySelector('img');if(!v){v=document.createElement('img');lb.appendChild(v)}return v}
   lb.addEventListener('click',function(e){if(e.target!==lb.querySelector('img'))lb.close()});
-  document.querySelectorAll('.case .plates img').forEach(function(im){if(im.closest('.phone'))return;
+  document.querySelectorAll('.case .plates img').forEach(function(im){if(im.closest('.phone,.flip,.browser,.quiz'))return;
     im.tabIndex=0;im.setAttribute('role','button');
     function go(){var v=visorImg();v.src=im.currentSrc||im.src;v.alt=im.alt;if(lb.showModal)lb.showModal()}
     im.addEventListener('click',go);
@@ -264,6 +264,92 @@
       [].forEach.call(yo,function(el){ioYo.observe(el)});
     }
   }
+
+  /* ---------- 10f. revista hojeable ---------- */
+  [].forEach.call(document.querySelectorAll('[data-flip]'),function(f){
+    var leaves=[].slice.call(f.querySelectorAll('.leaf')),n=leaves.length,pos=1,names=f.getAttribute('data-names').split('|');
+    var wrap=f.closest('.flipwrap'),prev=wrap.querySelector('.flip-prev'),next=wrap.querySelector('.flip-next'),where=wrap.querySelector('.flip-where');
+    function pinta(){
+      leaves.forEach(function(l,k){var v=k<pos;l.classList.toggle('vuelta',v);l.style.zIndex=v?k+1:n-k});
+      f.classList.toggle('cerrada',pos===0);f.classList.toggle('final',pos===n);
+      prev.disabled=pos===0;next.disabled=pos===n;
+      where.textContent=pos===0?names[0]:pos===n?names[names.length-1]:names[2*pos-1]+' · '+(2*pos)+'–'+(2*pos+1);
+    }
+    function ir(d){var p=Math.max(0,Math.min(n,pos+d));if(p===pos)return;var l=leaves[d>0?pos:p];l.style.zIndex=n+2;pos=p;setTimeout(pinta,0)}
+    prev.addEventListener('click',function(){ir(-1)});next.addEventListener('click',function(){ir(1)});
+    leaves.forEach(function(l,k){l.addEventListener('click',function(){ir(k<pos?-1:1)})});
+    f.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();ir(1)}else if(e.key==='ArrowLeft'){e.preventDefault();ir(-1)}});
+    pinta();
+  });
+
+  /* ---------- 10e. test de pictogramas: datos reales del primer test (19 personas, umbral ISO 9186 66,7 %) ---------- */
+  [].forEach.call(document.querySelectorAll('[data-quiz]'),function(q){
+    var base=q.getAttribute('data-base');
+    var D=[['P01_cabeza','Dolor de cabeza','Headache',74,1],['P02_pecho','Dolor de pecho','Chest pain',26,1],['P03_abdomen','Dolor de abdomen','Abdominal pain',58,1],['P04_fiebre','Fiebre','Fever',89,0],
+      ['P05_dificultad-para-respirar','Dificultad para respirar','Shortness of breath',42,1],['P06_mareo','Mareo','Dizziness',79,0],['P07_nauseas-y-vomitos','Náuseas y vómitos','Nausea and vomiting',100,0],['P08_embarazo','Embarazo','Pregnancy',95,0],
+      ['P09_medicacion-habitual','Medicación habitual','Regular medication',89,0],['P10_fractura','Fractura','Fracture',100,0],['P11_urgente','Urgente','Urgent',89,0],['P12_necesito-interprete','Necesito intérprete','I need an interpreter',21,1],
+      ['P13_espere-aqui','Espere aquí','Please wait here',79,0],['P14_voy-a-examinarle','Voy a examinarle','I am going to examine you',26,1],['P15_analisis-de-sangre','Análisis de sangre','Blood test',47,1],['P16_no-comer-ni-beber','No comer ni beber','No food or drink',89,0]];
+    var L=EN?{n:'Pictogram',of:'of',ok:'Right.',ko:'Not quite. It means',p:'In the first test',got:'of people got it',old:'(with the earlier version, which I redesigned after the test)',end:'You got',vs:'The 19 people in the test averaged 69 %.',again:'Try again',next:'Next'}
+            :{n:'Pictograma',of:'de',ok:'Correcto.',ko:'No exactamente. Significa',p:'En el primer test lo acertó el',got:'de las personas',old:'(con la versión anterior, que rediseñé después del test)',end:'Has acertado',vs:'Las 19 personas del test acertaron de media el 69 %.',again:'Volver a jugar',next:'Siguiente'};
+    var img=q.querySelector('.quiz-pic img'),num=q.querySelector('.quiz-n'),ops=q.querySelector('.quiz-ops'),res=q.querySelector('.quiz-res'),nx=q.querySelector('.quiz-next');
+    var orden,i,aciertos;
+    function mezcla(a){a=a.slice();for(var k=a.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[r];a[r]=t}return a}
+    function nombre(d){return EN?d[2]:d[1]}
+    function empezar(){orden=mezcla(D);i=0;aciertos=0;ronda()}
+    function ronda(){
+      var d=orden[i];img.src=base+d[0]+'.svg';img.alt=L.n+' '+(i+1);
+      num.textContent=L.n+' '+(i+1)+' '+L.of+' '+orden.length;
+      var opciones=mezcla([d].concat(mezcla(D.filter(function(x){return x!==d})).slice(0,3)));
+      ops.innerHTML='';res.innerHTML='';nx.hidden=true;
+      opciones.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=nombre(o);
+        b.addEventListener('click',function(){responder(b,o===d,d)});ops.appendChild(b)});
+    }
+    function responder(b,bien,d){
+      [].forEach.call(ops.children,function(x){x.disabled=true;if(x.textContent===nombre(d))x.classList.add('bien')});
+      if(bien)aciertos++;else b.classList.add('mal');
+      res.innerHTML=(bien?'<b>'+L.ok+'</b> ':'<b>'+L.ko+' '+nombre(d)+'.</b> ')+L.p+' '+d[3]+' % '+L.got+(d[4]?' '+L.old:'')+'.<span class="quiz-bar" aria-hidden="true"><i style="width:'+d[3]+'%"></i></span>';
+      nx.hidden=false;nx.firstChild.textContent=(i===orden.length-1?(EN?'See score':'Ver resultado'):L.next)+' ';nx.focus();
+    }
+    var fin=false;
+    nx.addEventListener('click',function(){
+      if(fin){fin=false;empezar();return}
+      if(i<orden.length-1){i++;ronda();return}
+      fin=true;
+      var pct=Math.round(aciertos/orden.length*100);
+      img.src=base+'P11_urgente.svg';img.alt='';num.textContent='';ops.innerHTML='';
+      res.innerHTML='<b>'+L.end+' '+aciertos+' '+L.of+' '+orden.length+' ('+pct+' %).</b> '+L.vs;
+      nx.firstChild.textContent=L.again+' ';
+    });
+    empezar();
+  });
+
+  /* ---------- 10d. lengüetas del cartel: se arrancan y copian el email ---------- */
+  [].forEach.call(document.querySelectorAll('.tira'),function(b){
+    b.addEventListener('click',function(){
+      var mail=b.textContent.trim(), ok=b.closest('.cartel').querySelector('.cartel-ok');
+      function aviso(){ok.textContent=b.getAttribute('data-ok')+': '+mail}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(mail).then(aviso,function(){location.href='mailto:'+mail});
+      else location.href='mailto:'+mail;
+      b.classList.add('arrancada');
+    });
+  });
+
+  /* ---------- 10c. home de Stüssy en un navegador que se recorre sola ---------- */
+  [].forEach.call(document.querySelectorAll('.browser .view'),function(v){
+    if(reduce)return;
+    var pausa=0,dir=1,activo=false,pos=0;
+    function quieto(){pausa=performance.now()+4000}
+    ['pointerenter','wheel','touchstart','focus','keydown'].forEach(function(ev){v.addEventListener(ev,quieto,{passive:true})});
+    v.addEventListener('pointerleave',function(){pausa=performance.now()+1200});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){activo=en[0].isIntersecting}).observe(v);
+    (function paso(t){
+      if(activo&&t>pausa&&v.offsetParent){
+        var max=v.scrollHeight-v.clientHeight;
+        if(max>0){if(Math.abs(pos-v.scrollTop)>2)pos=v.scrollTop;pos=Math.max(0,Math.min(max,pos+dir*1.2));v.scrollTop=pos;if(pos>=max){dir=-1;pausa=t+1800}else if(pos<=0&&dir<0){dir=1;pausa=t+1800}}
+      }
+      requestAnimationFrame(paso);
+    })(0);
+  });
 
   /* ---------- 11. cursor con "Ver" encima de los proyectos (solo ratón) ---------- */
   if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){

@@ -1,0 +1,14 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#F5F5F5"/>
+<g id="4 - Interacci&#195;&#179;n del paciente">
+<path d="M-24 -62C-24 -63.1046 -23.1046 -64 -22 -64H674C675.105 -64 676 -63.1046 676 -62V134C676 135.105 675.105 136 674 136H-22C-23.1046 136 -24 135.105 -24 134V-62Z" fill="white"/>
+<path d="M-22 -64V-63H674V-64V-65H-22V-64ZM676 -62H675V134H676H677V-62H676ZM674 136V135H-22V136V137H674V136ZM-24 134H-23V-62H-24H-25V134H-24ZM-22 136V135C-22.5523 135 -23 134.552 -23 134H-24H-25C-25 135.657 -23.6568 137 -22 137V136ZM676 134H675C675 134.552 674.552 135 674 135V136V137C675.657 137 677 135.657 677 134H676ZM674 -64V-63C674.552 -63 675 -62.5523 675 -62H676H677C677 -63.6569 675.657 -65 674 -65V-64ZM-22 -64V-65C-23.6569 -65 -25 -63.6569 -25 -62H-24H-23C-23 -62.5523 -22.5523 -63 -22 -63V-64Z" fill="black" fill-opacity="0.1"/>
+<g id="P11 - Urgente">
+<path id="Baliza - acento" d="M14 36V26C14 23.3478 15.0536 20.8043 16.9289 18.9289C18.8043 17.0536 21.3478 16 24 16C26.6522 16 29.1957 17.0536 31.0711 18.9289C32.9464 20.8043 34 23.3478 34 26V36H14Z" fill="#D9480F"/>
+<path id="Base" d="M10 40H38C38.5304 40 39.0391 40.2107 39.4142 40.5858C39.7893 40.9609 40 41.4696 40 42V44H8V42C8 41.4696 8.21071 40.9609 8.58579 40.5858C8.96086 40.2107 9.46957 40 10 40Z" fill="#1B232B"/>
+<path id="Destello centro" d="M24 6V10" stroke="#1B232B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Destello izq." d="M11 12L14 15" stroke="#1B232B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Destello dcho." d="M37 12L34 15" stroke="#1B232B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>
