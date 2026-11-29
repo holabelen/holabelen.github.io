@@ -475,3 +475,23 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
   .grid4{display:grid;grid-template-columns:repeat(7,1fr);align-content:center}
   .grid4 .span3{display:none}
 }
+@media screen and (min-width: 1000px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .work { display: block; }
+  .work .proj {
+    position: sticky;
+    top: calc(var(--head) + 16px);
+    padding: 8px 0 20px;
+    margin-bottom: 65px;
+    background: var(--blanco);
+  }
+  .work .proj figure { width: min(76%, calc((100svh - 265px) * 16 / 9)); }
+  .work .proj:focus-visible { z-index: 1; }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact .mail {
+    translate: var(--contact-x, 0px) var(--contact-y, 0px);
+    transition: border-color .2s, translate .18s ease-out;
+  }
+}
+::view-transition-group(project-cover) { animation-duration: .36s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }

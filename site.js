@@ -175,12 +175,33 @@
   var corriendo=false;
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');
-    if(!a||reduce||corriendo||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    if(!a||reduce||corriendo||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
     var to=a.getAttribute('href').slice(1), from=location.hash.slice(1);
     var cambia=(ids.indexOf(to)>-1&&to!==from)||(ids.indexOf(from)>-1&&ids.indexOf(to)===-1);
     if(!cambia)return;
     e.preventDefault();corriendo=true;
-    var dest=a.closest('.case,.exp,.index,.work');
+    var preview=a.matches('.index a[data-img]')&&peek?.matches('.on')&&peek.querySelector('img');
+    var target=preview&&document.getElementById(to);
+    var cover=target&&Array.from(target.querySelectorAll('.open img')).find(function(img){
+      return img.src===preview.src;
+    });
+    if(cover&&preview.complete&&preview.naturalWidth&&document.startViewTransition){
+      peek.style.viewTransitionName='project-cover';
+      var transition=document.startViewTransition(function(){
+        peek.style.viewTransitionName='';
+        peek.classList.remove('on');
+        cover.style.viewTransitionName='project-cover';
+        cover.loading='eager';
+        return cover.decode().catch(function(){}).then(function(){
+          var oldURL=location.href;
+          history.pushState(null,'','#'+to);
+          window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:oldURL,newURL:location.href}));
+        });
+      });
+      function finishTransition(){peek.style.viewTransitionName='';cover.style.viewTransitionName='';corriendo=false}
+      transition.finished.then(finishTransition,finishTransition);
+      return;
+    }
     telon.querySelector('span').textContent=(document.querySelector('#'+(ids.indexOf(to)>-1?to:'x')+' h1')||{}).textContent||'';
     telon.className='telon cubre';
     setTimeout(function(){
@@ -189,6 +210,21 @@
     },520);
   });
 
+  var mail=document.querySelector('.contact .mail');
+  if(mail&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    mail.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var bounds=mail.getBoundingClientRect();
+      var x=(e.clientX-bounds.left)/bounds.width-.5;
+      var y=(e.clientY-bounds.top)/bounds.height-.5;
+      mail.style.setProperty('--contact-x',Math.max(-8,Math.min(8,x*16))+'px');
+      mail.style.setProperty('--contact-y',Math.max(-5,Math.min(5,y*10))+'px');
+    });
+    mail.addEventListener('pointerleave',function(){
+      mail.style.removeProperty('--contact-x');
+      mail.style.removeProperty('--contact-y');
+    });
+  }
   /* ---------- 9. texto que se enciende palabra a palabra al hacer scroll ---------- */
   var revela=[].slice.call(document.querySelectorAll('[data-revela]'));
   if(!reduce&&revela.length){
