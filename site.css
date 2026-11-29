@@ -74,17 +74,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .proj:hover .more{color:var(--azul)} .proj:hover .more::after{width:72px}
 
 /* ---------- info ---------- */
-.info{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-block:130px;border-top:2px solid var(--negro)}
-.info .me{grid-column:1/6;margin:0;aspect-ratio:2/3;overflow:hidden;background:#1B1A18;align-self:start;position:sticky;top:calc(var(--head) + 24px)}
-.info .me img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.info .about{grid-column:7/13}
-.info h2{margin:0 0 40px;font-size:15px;font-weight:700;font-stretch:125%;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.info h2 .cara{height:34px;width:auto}
-.info .big{color:var(--negro);margin:0 0 30px;font-size:clamp(26px,2.6vw,40px);line-height:1.18;font-weight:500;letter-spacing:-.015em;max-width:22ch}
-.info p{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:46ch;color:var(--gris)}
-.info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 32px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--linea);font-size:16px}
-.info dt{color:var(--gris)} .info dd{margin:0;font-weight:500}
-.info dd a{border-bottom:2px solid var(--azul)} .info dd a:hover{color:var(--azul)}
 
 /* ---------- contacto en azul ---------- */
 .contact{background:var(--azul);color:var(--blanco);padding-top:120px;position:relative;overflow:hidden}
@@ -166,9 +155,6 @@ footer a:hover{text-decoration:underline}
   .proj figure.panel img{height:78%}
   .proj.left .cap,.proj.right .cap{margin-left:0}
   .cap{grid-template-columns:1fr;gap:8px}
-  .info{padding-block:90px}
-  .info .me{grid-column:1;position:static;width:min(78%,420px);margin-bottom:48px}
-  .info .about{grid-column:1}
   .contact{padding-top:90px}
   .contact .simbolo{position:static;margin-top:48px}
   .contact footer{margin-top:60px}
@@ -258,11 +244,6 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:clamp(110px,19vw,330px);
 .phone-plate{display:flex;flex-direction:column;align-items:center;padding:7vw 16px;background:var(--negro)}
 
 /* ---------- sobre mí ---------- */
-.cv{display:grid;grid-template-columns:1fr 1fr;gap:34px 32px;margin:44px 0 0;padding-top:26px;border-top:2px solid var(--negro)}
-.cv h3{margin:0 0 12px;font-size:13px;font-weight:700;font-stretch:125%;text-transform:uppercase;color:var(--azul)}
-.cv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.45}
-.cv b{display:block;font-weight:600}
-.info .busco{margin-top:36px;padding:16px 18px;background:var(--azul);color:var(--blanco);font-weight:500;max-width:none}
 .busco b{display:block;font-size:13px;font-stretch:125%;text-transform:uppercase;margin-bottom:4px}
 .social .be{font-weight:800;font-size:18px;color:var(--blanco)}
 
@@ -288,7 +269,6 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:clamp(110px,19vw,330px);
   .exp{padding-block:90px}
   .exp-txt,.exp-phone{grid-column:1/-1}
   .exp-phone{margin-top:40px}
-  .cv{grid-template-columns:1fr}
 }
 
 
@@ -312,6 +292,61 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:clamp(110px,19vw,330px);
 .cursor.grande span{opacity:1}
 .cursor.sobre-azul{background:var(--blanco)} .cursor.sobre-azul span{color:var(--azul)}
 
+/* ---------- sobre mí: bloque azul escalonado, etiqueta HOLA y currículum desplegable ---------- */
+.info{border-top:0}
+.yo-azul{background:var(--azul);color:var(--blanco);overflow:hidden}
+.yo-azul .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;padding-block:120px 170px;min-height:min(80vh,780px)}
+.escalera{grid-column:1/9;margin:0;font-size:clamp(58px,10vw,168px);line-height:.9;font-weight:500;letter-spacing:-.06em}
+.escalera span{display:block;width:max-content}
+.escalera span:nth-child(2){margin-left:1.7em} .escalera span:nth-child(3){margin-left:1em} .escalera span:nth-child(4){margin-left:.3em}
+.yo-mini{grid-column:10/13;justify-self:end;align-self:start;margin:1.2em 0 0;width:min(100%,230px);aspect-ratio:1;overflow:hidden;position:relative;background:#1B1A18}
+.yo-mini img{position:absolute;max-width:none;width:351%;height:auto;left:-137%;top:-50%}
+.yo-cuerpo{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-block:90px 130px}
+.info .me{grid-column:1/6;margin:0;aspect-ratio:2/3;overflow:hidden;background:#1B1A18;align-self:start;position:sticky;top:calc(var(--head) + 24px)}
+.info .me img{width:100%;height:100%;object-fit:cover}
+.info .tapa{position:absolute;left:41.6%;top:11.5%;width:22.5%;aspect-ratio:1;background:var(--azul);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.info .me:hover .tapa{transform:scale(0)}
+.info .about{grid-column:7/13}
+.info .about .big{color:var(--negro);margin:0 0 30px;font-size:clamp(26px,2.6vw,40px);line-height:1.18;font-weight:500;letter-spacing:-.015em;max-width:22ch}
+.info .about p{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:46ch;color:var(--gris)}
+/* etiqueta "HOLA me llamo" */
+.tag{position:relative;z-index:2;width:min(100%,400px);aspect-ratio:1.55;margin:-170px 0 64px 8px;display:grid;grid-template-rows:auto 1fr 24px;background:#F7F7F9;border-radius:18px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(14,14,14,.18),0 22px 40px -20px rgba(14,14,14,.45)}
+.tag-top{background:var(--azul);color:var(--blanco);text-align:center;padding:14px 10px 10px;font-size:clamp(14px,1.35vw,19px);font-weight:700;font-stretch:112%;line-height:1}
+.tag-top b{display:block;font-size:clamp(44px,4.8vw,72px);line-height:.92;font-weight:800;font-stretch:125%;letter-spacing:-.01em;margin-bottom:4px}
+.tag-nombre{display:grid;place-items:center;font-family:"Belen Manuscrita",cursive;font-size:clamp(60px,6.6vw,104px);line-height:1;color:var(--negro);transform:rotate(-2deg)}
+.tag-pie{background:var(--azul)}
+/* currículum plegado en acordeón */
+.pliegos{list-style:none;margin:56px 0 0;padding:0;perspective:1400px;filter:drop-shadow(0 22px 26px rgba(14,14,14,.14))}
+.pliegos>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:26px 28px 28px;background:linear-gradient(180deg,#FFFFFF 0%,#EEEEF3 100%);transform-origin:50% 0;transform:translateX(-7px)}
+.pliegos>li:nth-child(even){background:linear-gradient(180deg,#E3E3EA 0%,#FFFFFF 75%);transform:translateX(7px)}
+.pliegos>li+li{border-top:1px solid rgba(14,14,14,.07)}
+.pliegos .n{grid-row:1/3;font-size:13px;font-weight:700;font-stretch:125%;color:var(--azul);padding-top:1px}
+.pliegos h3{margin:0 0 12px;font-size:13px;font-weight:700;font-stretch:125%;text-transform:uppercase;color:var(--azul)}
+.pliegos ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.45}
+.pliegos b{display:block;font-weight:600}
+.pliegos>li.busco{background:var(--azul);color:var(--blanco)}
+.pliegos>li.busco .n,.pliegos>li.busco h3{color:var(--blanco)}
+.pliegos>li.busco ul{font-size:17px;font-weight:500}
+/* animaciones (solo con JS y sin movimiento reducido) */
+.js-yo .escalera span{opacity:0;transform:translateY(.35em);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*110ms)}
+.js-yo .yo-azul.dentro .escalera span{opacity:1;transform:none}
+.js-yo .tag{opacity:0;transform:translateY(-40px) rotate(-14deg) scale(1.08);transition:opacity .35s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.js-yo .tag.dentro{opacity:1;transform:rotate(-4deg)}
+.js-yo .pliegos>li{transform:translateX(-7px) rotateX(-88deg);transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n)*120ms)}
+.js-yo .pliegos>li:nth-child(even){transform:translateX(7px) rotateX(88deg)}
+.js-yo .pliegos.dentro>li{transform:translateX(-7px)}
+.js-yo .pliegos.dentro>li:nth-child(even){transform:translateX(7px)}
+@media (max-width:820px){
+  .yo-azul .wrap{position:relative;grid-template-columns:1fr;padding-block:96px 120px;min-height:0}
+  .escalera{grid-column:1;font-size:clamp(52px,17vw,110px)}
+  .yo-mini{position:absolute;right:var(--gutr);top:40px;width:84px;margin:0}
+  .yo-cuerpo{grid-template-columns:1fr;gap:0;padding-block:64px 90px}
+  .info .me{grid-column:1;position:relative;top:auto;width:min(82%,420px)}
+  .info .about{grid-column:1}
+  .tag{width:min(84%,340px);margin:-90px 0 48px auto}
+  .pliegos>li{padding:22px 20px 24px;grid-template-columns:34px 1fr}
+}
+
 /* =====================================================================
    PDF / IMPRESIÓN — A4 horizontal, una lámina por página.
    Imprime la home (portada, índice, info, contacto) y todos los proyectos.
@@ -324,7 +359,7 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:clamp(110px,19vw,330px);
   .case[hidden],#home[hidden]{display:block!important}
   .wrap{max-width:none}
   /* cada bloque grande ocupa su propia lámina */
-  .saludo,.index,.info,.contact,.case .open,.case-head,.plate,.duo,.quad,.grid4{break-before:page;break-inside:avoid}
+  .saludo,.index,.contact,.case .open,.case-head,.plate,.duo,.quad,.grid4{break-before:page;break-inside:avoid}
   .saludo{height:210mm}
   .saludo-sticky{position:relative;height:210mm;min-height:0}
   .w{transition:none} .w:not(:first-child){display:none} .w:first-child{opacity:1;transform:none}
@@ -333,16 +368,33 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:clamp(110px,19vw,330px);
   .ph-frame{box-shadow:none}
   .visor,.leer,.btn,.telon,.cursor{display:none!important}
   .pal{opacity:1!important} .asoma{clip-path:none!important;opacity:1!important;transform:none!important}
-  .cv{gap:5mm}
   .hero .hola,.hero-mark{animation:none}
   .hero-mark{top:24mm;width:150mm} .hero .hola{width:250mm;bottom:-8mm;left:-6mm}
   .intro{height:210mm;padding-block:40mm 0;align-content:start}
   .index{height:210mm;padding-block:18mm 0}
   .index li a{padding:3.4mm 0;margin:0}
   .index .t{font-size:22pt}
-  .info{height:210mm;padding-block:16mm 0;border:0}
-  .info .me{position:static;grid-column:1/5;height:178mm;width:auto}
-  .info .about{grid-column:6/13}
+  /* la impresión puede maquetar con ventana estrecha: se fuerzan las columnas de escritorio */
+  .exp-in{grid-template-columns:repeat(12,1fr);gap:6mm}
+  .exp-txt{grid-column:1/8} .exp-phone{grid-column:8/13;margin-top:0}
+  .exp .phone{width:74mm}
+  .exp .help{margin-top:4mm;font-size:9pt} .exp .credit{font-size:8pt}
+  .info{height:auto;padding:0;border:0}
+  .yo-azul{break-before:page;height:210mm}
+  .yo-azul .wrap{position:relative;grid-template-columns:repeat(12,1fr);height:210mm;min-height:0;padding-block:34mm 0;align-items:start}
+  .escalera{grid-column:1/10;font-size:104pt}
+  .yo-mini{position:relative;top:auto;right:auto;grid-column:10/13;width:60mm;margin:4mm 0 0}
+  .yo-cuerpo{break-before:page;grid-template-columns:repeat(12,1fr);gap:6mm;height:210mm;padding-block:14mm 0}
+  .info .me{position:relative;top:auto;grid-column:1/6;width:100%;height:auto;max-height:180mm}
+  .info .about{grid-column:6/13;padding-left:4mm}
+  .tag{margin:0 0 5mm 3mm;width:62mm;opacity:1!important;transform:rotate(-4deg)!important}
+  .tag-top b{font-size:30pt} .tag-top{font-size:9pt;padding:3mm 2mm 2mm} .tag-nombre{font-size:40pt} .tag{grid-template-rows:auto 1fr 5mm}
+  .info .about .big{font-size:15pt;margin-bottom:3mm;max-width:none} .info .about p{font-size:10pt;margin-bottom:3mm}
+  .pliegos{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;filter:none}
+  .pliegos>li{padding:3.5mm 5mm;grid-template-columns:8mm 1fr;transform:none!important;border:0}
+  .pliegos>li.busco{grid-column:1/3}
+  .pliegos ul{font-size:9pt;gap:1.5mm}
+  .escalera span{opacity:1!important;transform:none!important}
   .contact{height:210mm;padding-top:40mm}
   .case .open{height:210mm;min-height:0;max-height:none}
   .case-head{padding-block:16mm 0}

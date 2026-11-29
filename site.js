@@ -171,6 +171,17 @@
     asoman.forEach(function(f){f.classList.add('asoma');io.observe(f)});
   }
 
+  /* ---------- 10b. sobre mí: escalera, etiqueta que se pega y currículum que se despliega ---------- */
+  if(!reduce&&'IntersectionObserver' in window){
+    var yo=document.querySelectorAll('.yo-azul, .tag, .pliegos');
+    if(yo.length){
+      document.documentElement.classList.add('js-yo');
+      [].forEach.call(document.querySelectorAll('.pliegos>li'),function(li,i){li.style.setProperty('--n',i)});
+      var ioYo=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('dentro');ioYo.unobserve(x.target)}})},{rootMargin:'0px 0px -15% 0px'});
+      [].forEach.call(yo,function(el){ioYo.observe(el)});
+    }
+  }
+
   /* ---------- 11. cursor con "Ver" encima de los proyectos (solo ratón) ---------- */
   if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     var cur=document.createElement('div');cur.className='cursor';cur.setAttribute('aria-hidden','true');cur.innerHTML='<span>'+(EN?'View':'Ver')+'</span>';
