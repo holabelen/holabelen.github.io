@@ -79,33 +79,80 @@
 
   /* ---------- 5. móvil con el feed de @losietattoomurcia (enero a mayo de 2026) ---------- */
   var FEED=[["01","2026-01-04",0],["02","2026-01-05",0],["03","2026-01-07",1],["04","2026-01-08",0],["05","2026-01-11",0],["06","2026-01-15",0],["07","2026-01-19",1],["08","2026-01-23",1],["09","2026-01-26",0],["10","2026-01-27",1],["11","2026-02-02",0],["12","2026-02-06",1],["13","2026-02-08",0],["14","2026-02-16",1],["15","2026-02-20",0],["16","2026-02-23",1],["17","2026-03-02",0],["18","2026-03-09",0],["19","2026-03-17",0],["20","2026-03-24",0],["21","2026-03-26",0],["22","2026-04-01",0],["23","2026-04-05",1],["24","2026-04-12",0],["25","2026-04-14",0],["26","2026-04-16",0],["27","2026-04-20",1],["28","2026-04-20",0],["29","2026-04-22",0],["30","2026-04-28",0],["31","2026-04-30",0],["32","2026-05-05",0],["33","2026-05-08",0],["34","2026-05-12",0],["35","2026-05-15",0],["36","2026-05-19",0],["37","2026-05-21",0],["38","2026-05-25",0],["39","2026-05-26",0],["40","2026-05-27",0],["41","2026-05-29",1]];
+  /* selección: lo mejor del perfil, mitad diseño (carruseles, portadas de reels) y mitad fotografía */
+  var ELEGIDAS=['01','02','04','07','10','14','15','17','19','21','25','31','32','33','36','38','39','40'];
   var MES=EN?['Jan','Feb','Mar','Apr','May']:['Ene','Feb','Mar','Abr','May'];
   var MESL=EN?['January','February','March','April','May']:['enero','febrero','marzo','abril','mayo'];
-  var T=EN?{all:'All',post:'Post',reel:'Reel',close:'Back to profile',posts:'posts',of:'of'}:{all:'Todo',post:'Publicación',reel:'Reel',close:'Volver al perfil',posts:'publicaciones',of:'de'};
+  var T=EN?{all:'All',post:'Post',reel:'Reel',back:'Back to profile',posts:'posts',months:'months',picked:'picked',bio:'Tattoo studio · Murcia',follow:'Following',msg:'Message',filter:'Filter by month',title:'Posts'}
+          :{all:'Todo',post:'Publicación',reel:'Reel',back:'Volver al perfil',posts:'publicaciones',months:'meses',picked:'elegidas',bio:'Estudio de tatuaje · Murcia',follow:'Siguiendo',msg:'Mensaje',filter:'Filtrar por mes',title:'Publicaciones'};
   function fecha(d){var m=+d.slice(5,7),dd=+d.slice(8,10);return EN?MESL[m-1]+' '+dd+', 2026':dd+' de '+MESL[m-1]+' de 2026'}
+  var I={
+    signal:'<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
+    wifi:'<svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/></svg>',
+    bat:'<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8"/><path d="M25 4v4a2 2 0 0 0 0-4" opacity=".4"/></svg>',
+    down:'<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m1 1.5 5 5 5-5"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+    menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
+    reels:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11.5 5 3-5 3z" fill="currentColor"/></svg>',
+    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-4.6-9-9.2C1.8 7 4.6 4 7.6 4c2 0 3.3 1 4.4 2.6C13.1 5 14.4 4 16.4 4c3 0 5.8 3 4.6 6.8-1.5 4.6-9 9.2-9 9.2z"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 12a8.5 8.5 0 1 1-3.2-6.6A8.4 8.4 0 0 1 20.5 12zM20.5 20.5l-2.3-2.2"/></svg>',
+    send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3 3 10l7 3 3 7zM10 13l11-10"/></svg>',
+    save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4 7 12l8 8"/></svg>'
+  };
+  var SEL=FEED.filter(function(p){return ELEGIDAS.indexOf(p[0])>-1}).reverse();
   document.querySelectorAll('[data-feed]').forEach(function(ph){
     var base=ph.getAttribute('data-feed'), screen=ph.querySelector('.ph-screen');
-    var grid=document.createElement('div');grid.className='ph-grid';
-    var chips=document.createElement('div');chips.className='ph-chips';chips.setAttribute('role','toolbar');chips.setAttribute('aria-label',EN?'Filter by month':'Filtrar por mes');
-    var count=ph.querySelector('.ph-count');
-    function mk(label,m){var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',m===0?'true':'false');b.addEventListener('click',function(){
-      chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-      var n=0;grid.querySelectorAll('button').forEach(function(t){var ok=m===0||+t.dataset.m===m;t.hidden=!ok;if(ok)n++});
-      if(count)count.textContent=n;grid.scrollTop=0});chips.appendChild(b)}
-    mk(T.all,0);MES.forEach(function(l,i){mk(l,i+1)});
-    FEED.slice().reverse().forEach(function(p){
-      var b=document.createElement('button');b.type='button';b.dataset.m=+p[1].slice(5,7);b.dataset.i=p[0];
-      b.setAttribute('aria-label',(p[2]?T.reel:T.post)+', '+fecha(p[1]));
-      b.innerHTML='<img src="'+base+p[0]+'.webp" alt="" loading="lazy">'+(p[2]?'<span class="ph-reel" aria-hidden="true"></span>':'');
-      b.addEventListener('click',function(){open(p)});grid.appendChild(b);
+    var high=function(m){var p=m?SEL.filter(function(x){return +x[1].slice(5,7)===m}).pop():SEL[0];return p?base+p[0]+'.webp':''};
+    var h='<div class="ph-status" aria-hidden="true"><span class="ph-time">9:41</span><span class="ph-island"></span><span class="ph-sig">'+I.signal+I.wifi+I.bat+'</span></div>'
+      +'<div class="ph-bar" aria-hidden="true"><b>losietattoomurcia</b>'+I.down+'<span class="ph-sp"></span>'+I.plus+I.menu+'</div>'
+      +'<div class="ph-scroll" tabindex="-1">'
+      +'<div class="ph-prof"><span class="ph-avatar" aria-hidden="true">LT</span><ul class="ph-stats"><li><b>41</b>'+T.posts+'</li><li><b>5</b>'+T.months+'</li><li><b>'+SEL.length+'</b>'+T.picked+'</li></ul></div>'
+      +'<p class="ph-bio"><b>Losie Tattoo</b>'+T.bio+'</p>'
+      +'<div class="ph-btns" aria-hidden="true"><span>'+T.follow+' '+I.down+'</span><span>'+T.msg+'</span></div>'
+      +'<div class="ph-high" role="toolbar" aria-label="'+T.filter+'"></div>'
+      +'<div class="ph-tabs" aria-hidden="true"><span class="on">'+I.grid+'</span><span>'+I.reels+'</span><span>'+I.tag+'</span></div>'
+      +'<div class="ph-grid"></div></div>'
+      +'<div class="ph-nav" aria-hidden="true">'+I.home+I.search+I.plus+I.reels+'<span class="ph-me">LT</span></div>'
+      +'<div class="ph-view" hidden><div class="ph-vbar"><button type="button" class="ph-back" aria-label="'+T.back+'">'+I.back+'</button><b>'+T.title+'</b></div>'
+      +'<div class="ph-vuser"><span class="ph-avatar">LT</span><b>losietattoomurcia</b></div><div class="ph-vimg"><img alt=""></div>'
+      +'<div class="ph-acts" aria-hidden="true">'+I.heart+I.chat+I.send+'<span class="ph-sp"></span>'+I.save+'</div><p class="ph-cap"></p></div>';
+    screen.innerHTML=h;
+    var grid=screen.querySelector('.ph-grid'), hl=screen.querySelector('.ph-high'), view=screen.querySelector('.ph-view'), sc=screen.querySelector('.ph-scroll');
+    [T.all].concat(MES).forEach(function(l,m){
+      var src=high(m); if(m&&!src)return;
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m===0?'true':'false');
+      b.innerHTML='<span class="ph-ring"><img src="'+src+'" alt="" loading="lazy"></span><span class="ph-hl">'+l+'</span>';
+      b.addEventListener('click',function(){
+        hl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+        grid.querySelectorAll('button').forEach(function(t){t.hidden=!(m===0||+t.dataset.m===m)});
+        sc.scrollTo({top:grid.offsetTop-sc.offsetTop-4,behavior:'smooth'});
+      });
+      hl.appendChild(b);
     });
-    var view=document.createElement('div');view.className='ph-view';view.hidden=true;
-    view.innerHTML='<button type="button" class="ph-back">← '+T.close+'</button><p></p>';
-    view.querySelector('.ph-back').addEventListener('click',function(){view.hidden=true;grid.focus()});
-    function open(p){var im=view.querySelector('img');if(!im){im=document.createElement('img');view.insertBefore(im,view.querySelector('p'))}im.src=base+p[0]+'.webp';im.alt=(p[2]?T.reel:T.post)+' '+fecha(p[1]);view.querySelector('p').textContent=(p[2]?T.reel:T.post)+' · '+fecha(p[1]);view.hidden=false;view.querySelector('.ph-back').focus()}
-    grid.tabIndex=-1;
-    screen.appendChild(chips);screen.appendChild(grid);screen.appendChild(view);
-    if(count)count.textContent=FEED.length;
+    SEL.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.dataset.m=+p[1].slice(5,7);
+      b.setAttribute('aria-label',(p[2]?T.reel:T.post)+', '+fecha(p[1]));
+      b.innerHTML='<img src="'+base+p[0]+'.webp" alt="" loading="lazy">'+(p[2]?'<span class="ph-reel" aria-hidden="true">'+I.reels+'</span>':'');
+      b.addEventListener('click',function(){
+        var im=view.querySelector('.ph-vimg img');im.src=base+p[0]+'.webp';im.alt=(p[2]?T.reel:T.post)+', '+fecha(p[1]);
+        view.querySelector('.ph-cap').innerHTML='<b>losietattoomurcia</b> '+(p[2]?T.reel:T.post)+' · '+fecha(p[1]);
+        view.hidden=false;view.querySelector('.ph-back').focus();
+      });
+      grid.appendChild(b);
+    });
+    view.querySelector('.ph-back').addEventListener('click',function(){view.hidden=true;sc.focus({preventScroll:true})});
+    /* inclinación suave siguiendo el ratón */
+    if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var fr=ph.querySelector('.ph-frame');
+      ph.addEventListener('pointermove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        fr.style.transform='perspective(1400px) rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'});
+      ph.addEventListener('pointerleave',function(){fr.style.transform=''});
+    }
   });
 
   /* ---------- 6. visor: clic en una imagen de proyecto para verla a pantalla completa ---------- */
