@@ -134,6 +134,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12
 .quad img{width:100%;aspect-ratio:9/16;object-fit:cover}
 .quad.sq img{aspect-ratio:1}
 .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,28px);padding:clamp(28px,5vw,90px) var(--gut);background:#E9E7E2}
+.covers-t{grid-column:1/-1;margin:0 0 4px;font-size:13px;font-weight:700;font-stretch:125%;text-transform:uppercase;color:#55555F}
+.covers.c4{grid-template-columns:repeat(4,1fr)}
 .covers img{width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.15),0 24px 40px -24px rgba(0,0,0,.5)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--blanco)}
 .grid4 img{width:100%;height:auto}
@@ -152,7 +154,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12
   .case-head{grid-template-columns:1fr;gap:24px}
   .case-head h1{font-size:9.2vw;overflow-wrap:normal}
   .meta{grid-template-columns:1fr 1fr}
-  .covers{grid-template-columns:1fr 1fr}
+  .covers,.covers.c4{grid-template-columns:1fr 1fr}
   :root{--head:60px}
   .site-head .brand img{height:32px}
   .site-head nav{gap:16px;font-size:14px}
