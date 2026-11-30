@@ -162,7 +162,7 @@
   /* la imagen del visor se crea al abrirlo, para no dejar una imagen vacía en la página */
   function visorImg(){var v=lb.querySelector('img');if(!v){v=document.createElement('img');lb.appendChild(v)}return v}
   lb.addEventListener('click',function(e){if(e.target!==lb.querySelector('img'))lb.close()});
-  document.querySelectorAll('.case .plates img').forEach(function(im){if(im.closest('.phone,.flip,.browser,.quiz'))return;
+  document.querySelectorAll('.case .plates img').forEach(function(im){if(im.closest('.phone,.flip,.browser,.quiz,.burbujas'))return;
     im.tabIndex=0;im.setAttribute('role','button');
     function go(){var v=visorImg();v.src=im.currentSrc||im.src;v.alt=im.alt;if(lb.showModal)lb.showModal()}
     im.addEventListener('click',go);
@@ -264,6 +264,23 @@
       [].forEach.call(yo,function(el){ioYo.observe(el)});
     }
   }
+
+  /* ---------- 10g. burbujas que se pinchan (Stüssy Aero) ---------- */
+  [].forEach.call(document.querySelectorAll('.burbujas img'),function(im){
+    var b=document.createElement('button');b.type='button';b.className='burbuja';
+    var nombre=im.alt.replace(/ (dentro de una burbuja|inside a bubble)$/,'');
+    b.setAttribute('aria-label',(EN?'Pop the bubble: ':'Pincha la burbuja: ')+nombre);b.setAttribute('aria-pressed','false');
+    im.parentNode.insertBefore(b,im);var w=document.createElement('span');w.className='bwrap';w.appendChild(im);b.appendChild(w);
+    var lab=document.createElement('span');lab.className='pop-label';lab.textContent='Pop! '+nombre;lab.setAttribute('aria-hidden','true');b.appendChild(lab);
+    b.addEventListener('click',function(){
+      var on=!b.classList.contains('pop');b.classList.toggle('pop',on);b.setAttribute('aria-pressed',on?'true':'false');
+      if(!on||reduce)return;
+      var r=document.createElement('span');r.className='anillo';b.appendChild(r);setTimeout(function(){r.remove()},500);
+      for(var k=0;k<14;k++){var g=document.createElement('span');g.className='gota';var a=Math.PI*2*k/14+Math.random()*.4,d=90+Math.random()*90;
+        g.style.setProperty('--x',Math.cos(a)*d+'px');g.style.setProperty('--y',Math.sin(a)*d+'px');g.style.setProperty('--s',(6+Math.random()*12)+'px');
+        b.appendChild(g);(function(g){setTimeout(function(){g.remove()},750)})(g)}
+    });
+  });
 
   /* ---------- 10f. revista hojeable ---------- */
   [].forEach.call(document.querySelectorAll('[data-flip]'),function(f){

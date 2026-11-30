@@ -520,6 +520,27 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 .flip-where{margin:0;min-width:18ch;text-align:center;font-size:15px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.leaf,.book{transition:none}}
 
+/* ---------- burbujas de Stüssy Aero que se pinchan ---------- */
+.burbujas .burbuja{position:relative;display:block;padding:0;border:0;background:transparent;aspect-ratio:1;overflow:visible;cursor:pointer}
+.burbujas .burbuja.pop{z-index:2}
+.burbujas .bwrap{position:absolute;inset:0;overflow:hidden;background:#fff}
+.burbujas .burbuja img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s;cursor:pointer}
+.burbujas .burbuja:hover img{animation:tiembla 1.4s ease-in-out infinite}
+.burbujas .burbuja.pop img{animation:revienta .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.burbujas .burbuja.pop:hover img{animation:revienta .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.burbujas .gota{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff,rgba(200,235,255,.75) 45%,rgba(120,190,230,.35));box-shadow:0 0 0 1px rgba(150,190,220,.5);pointer-events:none;
+  animation:gota .7s cubic-bezier(.2,.7,.3,1) forwards}
+.burbujas .anillo{position:absolute;inset:8%;border-radius:50%;border:3px solid rgba(170,215,240,.9);pointer-events:none;animation:anillo .45s ease-out forwards}
+.burbujas .pop-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;background:#FF2F92;color:#fff;font:700 13px/1 var(--font);font-stretch:112%;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .3s .25s,transform .3s .25s;pointer-events:none}
+.burbujas .burbuja.pop .pop-label{opacity:1;transform:none}
+.burbujas .burbuja:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@keyframes tiembla{0%,100%{transform:scale(1)}30%{transform:scale(1.03,.98)}60%{transform:scale(.98,1.03)}}
+@keyframes revienta{0%{transform:scale(1)}35%{transform:scale(1.14,1.08)}100%{transform:scale(1.5)}}
+@keyframes gota{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@keyframes anillo{from{transform:scale(1);opacity:1}to{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.burbujas .burbuja img{animation:none!important}.burbujas .burbuja.pop img{transform:scale(1.5)}.burbujas .gota,.burbujas .anillo{display:none}}
+
 /* =====================================================================
    PDF / IMPRESIÓN — A4 horizontal, una lámina por página.
    Imprime la home (portada, índice, info, contacto) y todos los proyectos.
