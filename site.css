@@ -543,6 +543,30 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 @keyframes anillo{from{transform:scale(1);opacity:1}to{transform:scale(1.25);opacity:0}}
 @media (prefers-reduced-motion:reduce){.burbujas .burbuja img{animation:none!important}.burbujas .burbuja.pop img{transform:scale(1.5)}.burbujas .gota,.burbujas .anillo{display:none}}
 
+/* ---------- historia de la marca (Sobre mí) ---------- */
+.historia{padding-block:0 120px}
+.h-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;padding-top:56px;border-top:2px solid var(--negro);margin-bottom:40px}
+.h-head h2{grid-column:1/7;margin:0;font-size:clamp(34px,4vw,64px);line-height:.95;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.h-head p{grid-column:8/13;margin:0;font-size:18px;line-height:1.5;color:var(--gris)}
+.h-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.h-pasos li{display:flex;flex-direction:column;gap:22px}
+.h-pieza{margin:0;aspect-ratio:4/3;background:var(--azul);display:grid;place-items:center;padding:12%}
+.h-pieza img{max-width:100%;max-height:100%;width:auto;height:auto}
+.h-pasos li:nth-child(3) .h-pieza img{height:62%}
+.h-n{display:block;margin-bottom:8px;font-size:13px;font-weight:700;font-stretch:125%;color:var(--azul)}
+.h-pasos h3{margin:0 0 10px;font-size:22px;font-weight:700;font-stretch:112%}
+.h-pasos p{margin:0;font-size:16px;line-height:1.55;color:var(--gris)}
+.h-frases{margin-top:56px;padding:32px;background:#F4F2EC}
+.h-frases p{margin:0 0 20px;font-size:13px;font-weight:700;font-stretch:125%;text-transform:uppercase;color:var(--gris)}
+.h-frases div{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center}
+.h-frases img{height:46px;width:auto}
+@media (max-width:820px){
+  .h-head{grid-template-columns:1fr;gap:14px}
+  .h-head h2,.h-head p{grid-column:1}
+  .h-pasos{grid-template-columns:1fr;gap:40px}
+  .h-frases img{height:34px}
+}
+
 /* =====================================================================
    PDF / IMPRESIÓN — A4 horizontal, una lámina por página.
    Imprime la home (portada, índice, info, contacto) y todos los proyectos.
@@ -557,6 +581,7 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
   /* cada bloque grande ocupa su propia lámina */
   .saludo,.index,.contact,.case .open,.case-head,.plate,.duo,.quad,.grid4{break-before:page;break-inside:avoid}
   .saludo{height:210mm}
+  .historia{break-before:page}
   .flipwrap{display:none}
   .quiz{display:none}
   .cartel-hero .saludo-sticky{min-height:0;height:210mm;padding:20mm 14mm}
