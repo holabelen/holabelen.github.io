@@ -1588,6 +1588,27 @@
       },380);
     },3000);
   }
+  /* lengüeta que se arranca: el trozo cae con su giro y deja el hueco con el borde roto */
+  function arrancar(b){
+    if(b.classList.contains('arrancada'))return;
+    var r=b.getBoundingClientRect();
+    if(!reduce&&r.width){
+      var c=b.cloneNode(true);c.className='tira tira-cae';c.removeAttribute('style');c.setAttribute('aria-hidden','true');c.tabIndex=-1;
+      c.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;z-index:70;pointer-events:none';
+      document.body.appendChild(c);
+      var dx=(Math.random()*2-1)*60, rot=(Math.random()<.5?-1:1)*(25+Math.random()*35);
+      var anim=c.animate([
+        {transform:'translate(0,0) rotate(0deg)',opacity:1},
+        {transform:'translate('+(dx*.3)+'px,-14px) rotate('+(rot*.15)+'deg)',opacity:1,offset:.12},
+        {transform:'translate('+dx+'px,'+(innerHeight*.55)+'px) rotate('+rot+'deg)',opacity:1,offset:.85},
+        {transform:'translate('+(dx*1.1)+'px,'+(innerHeight*.7)+'px) rotate('+(rot*1.1)+'deg)',opacity:0}
+      ],{duration:1300,easing:'cubic-bezier(.35,0,.6,1)'});
+      anim.onfinish=function(){c.remove()};
+    }
+    b.classList.add('arrancada');b.tabIndex=-1;b.setAttribute('aria-hidden','true');
+    var todas=b.parentNode.querySelectorAll('.tira'),quedan=b.parentNode.querySelectorAll('.tira:not(.arrancada)').length;
+    if(!quedan){setTimeout(function(){[].forEach.call(todas,function(t){t.classList.remove('arrancada');t.classList.add('repone');t.removeAttribute('tabindex');t.removeAttribute('aria-hidden');setTimeout(function(){t.classList.remove('repone')},600)})},2600)}
+  }
   [].forEach.call(document.querySelectorAll('.tira'),function(b){
     var errTimer=0;
     b.addEventListener('click',function(){
@@ -1612,7 +1633,7 @@
       function aviso(){
         b.classList.remove('tira-error');
         b.removeAttribute('aria-invalid');
-        b.classList.add('arrancada');
+        arrancar(b);
         mostrarEstadoCartel(cartel,(b.getAttribute('data-ok')||(EN?'Email copied':'Email copiado'))+': '+mail,false);
       }
       function fallo(){
