@@ -1471,6 +1471,31 @@
     syncUI(); drawCharacter();
   });
 
+  /* ---------- 10h. las burbujas caen dentro del juego al bajar ---------- */
+  [].forEach.call(document.querySelectorAll('[data-bubble-game]'),function(host){
+    var src=host.querySelector('.aero-sources');if(!src||reduce)return;
+    var bs=[].slice.call(src.querySelectorAll('img'));
+    function paso(){
+      if(!host.offsetParent)return;
+      var screen=host.querySelector('.aero-canvas')||host.querySelector('.pc-screen');if(!screen)return;
+      var vh=innerHeight,hr=host.getBoundingClientRect(),sr=screen.getBoundingClientRect();
+      var p=Math.min(1,Math.max(0,(vh*0.92-hr.top)/(vh*0.85)));
+      bs.forEach(function(im,i){
+        var q=Math.min(1,Math.max(0,p*1.35-i*0.09));
+        var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+        var r=im.getBoundingClientRect(),cx=r.left+r.width/2-parseFloat(im.dataset.tx||0),cy=r.top+r.height/2-parseFloat(im.dataset.ty||0);
+        var tx=(sr.left+sr.width*(.25+.17*i))-cx,ty=(sr.top+sr.height*.28)-cy;
+        var x=tx*e,y=ty*e;im.dataset.tx=x;im.dataset.ty=y;
+        im.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+(1-.62*e).toFixed(3)+') rotate('+(Math.sin(q*6+i)*8*(1-e)).toFixed(1)+'deg)';
+        im.style.opacity=(q>.85?1-(q-.85)/.15:1).toFixed(2);
+      });
+    }
+    var tick=false;
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;paso()})}},{passive:true});
+    window.addEventListener('resize',paso);window.addEventListener('hashchange',function(){setTimeout(paso,80)});
+    paso();
+  });
+
   /* ---------- 10f. revista hojeable ---------- */
   [].forEach.call(document.querySelectorAll('[data-flip]'),function(f){
     var leaves=[].slice.call(f.querySelectorAll('.leaf')),n=leaves.length,pos=1,names=f.getAttribute('data-names').split('|');
