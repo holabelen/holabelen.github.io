@@ -876,12 +876,15 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 
 /* cartel: entra pegándose a la pared y luego le da el viento (solo pegado por arriba) */
 @media (prefers-reduced-motion:no-preference){
-  .cartel{animation:cartel-pega .9s cubic-bezier(.2,.9,.25,1.15) .15s both,cartel-viento 7s ease-in-out 1.4s infinite}
-  .cartel::before{background-size:100% 100%,100% 100%,260% 100%;animation:papel-luz 7s ease-in-out 1.4s infinite}
+  .cartel{animation:cartel-pega .9s cubic-bezier(.2,.9,.25,1.15) .15s both}
+  .cartel:hover{animation:cartel-pega .9s cubic-bezier(.2,.9,.25,1.15) .15s both,cartel-viento 3.2s ease-in-out infinite}
+  .cartel::before{background-size:100% 100%,100% 100%,260% 100%;background-position:0 0,0 0,140% 0}
+  .cartel:hover::before{animation:papel-luz 3.2s ease-in-out infinite}
   .celo-a{animation:celo-pega .38s cubic-bezier(.2,.8,.3,1.3) .95s both}
   .celo-b{animation:celo-pega .38s cubic-bezier(.2,.8,.3,1.3) 1.12s both}
-  .tira{transform-origin:50% 0;animation:tira-aire 7s ease-in-out 1.4s infinite;animation-delay:calc(1.4s + var(--i,0) * .07s)}
-  .tira:hover{animation-play-state:paused}
+  .tira{transform-origin:50% 0}
+  .cartel:hover .tira:not(.arrancada){animation:tira-aire 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * .07s)}
+  .cartel:hover .tira:hover{animation-play-state:paused}
 }
 .cartel::before{background-image:linear-gradient(100deg,rgba(255,255,255,.10),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,30,.06)),
   linear-gradient(180deg,rgba(0,0,0,0) 78%,rgba(0,0,30,.07)),
@@ -891,15 +894,15 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 /* ráfagas: la parte de abajo se separa de la pared y vuelve, con un pequeño temblor */
 @keyframes cartel-viento{
   0%,100%{rotate:x 0deg}
-  8%{rotate:x 7deg} 11%{rotate:x 4deg} 14%{rotate:x 9deg} 18%{rotate:x 3deg} 24%{rotate:x 1deg}
-  52%{rotate:x 0deg} 58%{rotate:x 5deg} 61%{rotate:x 2.5deg} 64%{rotate:x 6deg} 72%{rotate:x .5deg}}
+  10%{rotate:x 7deg} 16%{rotate:x 4deg} 22%{rotate:x 9deg} 30%{rotate:x 3deg} 40%{rotate:x 1deg}
+  50%{rotate:x 0deg} 60%{rotate:x 5deg} 66%{rotate:x 2.5deg} 72%{rotate:x 6deg} 85%{rotate:x .5deg}}
 /* la luz recorre el papel cuando se curva */
-@keyframes papel-luz{0%,100%{background-position:0 0,0 0,140% 0}8%,14%{background-position:0 0,0 0,60% 0}24%,52%{background-position:0 0,0 0,140% 0}58%,64%{background-position:0 0,0 0,70% 0}}
+@keyframes papel-luz{0%,100%{background-position:0 0,0 0,140% 0}12%,22%{background-position:0 0,0 0,60% 0}40%,50%{background-position:0 0,0 0,140% 0}62%,72%{background-position:0 0,0 0,70% 0}}
 /* las lengüetas se levantan más que el cartel y aletean */
 @keyframes tira-aire{
   0%,100%{rotate:x 0deg;translate:0 0}
-  8%{rotate:x 38deg;translate:0 -2px} 10%{rotate:x 22deg} 12%{rotate:x 44deg} 14%{rotate:x 28deg} 17%{rotate:x 40deg} 22%{rotate:x 8deg} 28%{rotate:x 0deg;translate:0 0}
-  56%{rotate:x 0deg} 58%{rotate:x 30deg} 61%{rotate:x 16deg} 64%{rotate:x 34deg} 70%{rotate:x 4deg} 76%{rotate:x 0deg}}
+  10%{rotate:x 38deg;translate:0 -2px} 14%{rotate:x 22deg} 18%{rotate:x 44deg} 22%{rotate:x 28deg} 28%{rotate:x 40deg} 36%{rotate:x 8deg} 44%{rotate:x 0deg;translate:0 0}
+  52%{rotate:x 0deg} 58%{rotate:x 30deg} 63%{rotate:x 16deg} 68%{rotate:x 34deg} 78%{rotate:x 4deg} 86%{rotate:x 0deg}}
 
 /* =====================================================================
    PDF / IMPRESIÓN — A4 horizontal, una lámina por página.

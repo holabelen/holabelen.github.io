@@ -1639,26 +1639,26 @@
       function fallo(){
         marcarError(b.getAttribute('data-fail')||(EN?'Could not copy email to clipboard':'No se pudo copiar el email al portapapeles'));
       }
-      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
-        navigator.clipboard.writeText(mail).then(aviso,fallo);
-      }else{
-        var copiado=false;
-        try{
-          var aux=document.createElement('textarea');
-          aux.value=mail;
-          aux.setAttribute('readonly','');
-          aux.style.position='fixed';
-          aux.style.opacity='0';
-          document.body.appendChild(aux);
-          aux.select();
-          copiado=document.execCommand('copy');
-          document.body.removeChild(aux);
-        }catch(_e){
-          copiado=false;
-        }
-        if(copiado)aviso();
-        else fallo();
+      /* primero la copia clásica (funciona en casi todos los navegadores dentro del clic);
+         si no se puede, el portapapeles moderno; y si tampoco, la lengüeta se arranca igual
+         y el aviso enseña el email para escribirlo a mano */
+      var copiado=false;
+      try{
+        var aux=document.createElement('textarea');
+        aux.value=mail;aux.setAttribute('readonly','');
+        aux.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+        document.body.appendChild(aux);aux.focus();aux.select();aux.setSelectionRange(0,mail.length);
+        copiado=document.execCommand('copy');
+        document.body.removeChild(aux);b.focus({preventScroll:true});
+      }catch(_e){copiado=false}
+      if(copiado){aviso();return}
+      function sinCopia(){
+        arrancar(b);
+        mostrarEstadoCartel(cartel,(EN?'Write to me: ':'Escríbeme a: ')+mail,false);
       }
+      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+        navigator.clipboard.writeText(mail).then(aviso,sinCopia);
+      }else sinCopia();
     });
   });
 
