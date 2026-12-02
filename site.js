@@ -1001,16 +1001,16 @@
 
     var dressedCanvas=document.createElement('canvas');
     dressedCanvas.width=CELL_W*4; dressedCanvas.height=CELL_H;
-    var dressedCtx=dressedCanvas.getContext('2d');
+    var dressedCtx=dressedCanvas.getContext('2d',{willReadFrequently:true});
 
     var scratchCanvas=document.createElement('canvas');
     scratchCanvas.width=CELL_W; scratchCanvas.height=CELL_H;
-    var scratchCtx=scratchCanvas.getContext('2d');
+    var scratchCtx=scratchCanvas.getContext('2d',{willReadFrequently:true});
 
     var srcHolders={};
     function analyzeModel(key,img){
       var c=document.createElement('canvas');c.width=CELL_W*4;c.height=CELL_H;
-      var g=c.getContext('2d');g.drawImage(img,0,0);
+      var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
       srcHolders[key]=c;
       var boxes=[];
       for(var f=0;f<4;f++){
@@ -1105,7 +1105,7 @@
 
         /* 2. Pantalón / Shorts Stüssy (y: 382..652) */
         if(botOwner!==mKey){
-          var bd=botHolder.getContext('2d').getImageData(sx,0,CELL_W,CELL_H).data;
+          var bd=botHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
           for(var y=382;y<652;y++){
             for(var x=0;x<CELL_W;x++){
               var k=(y*CELL_W+x)*4;
@@ -1126,7 +1126,7 @@
 
         /* 3. Zapatillas Skate (y: 648..720) */
         if(shoeOwner!==mKey){
-          var sd=shoeHolder.getContext('2d').getImageData(sx,0,CELL_W,CELL_H).data;
+          var sd=shoeHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
           for(var y2=648;y2<CELL_H;y2++){
             for(var x2=0;x2<CELL_W;x2++){
               var k2=(y2*CELL_W+x2)*4;
@@ -1139,7 +1139,7 @@
 
         /* 4. Prenda superior 100% Stüssy (y: 124..topMaxY) */
         if(topOwner!==mKey){
-          var td=topHolder.getContext('2d').getImageData(sx,0,CELL_W,CELL_H).data;
+          var td=topHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
           for(var y3=124;y3<topMaxY;y3++){
             for(var x3=0;x3<CELL_W;x3++){
               var k3=(y3*CELL_W+x3)*4;
@@ -1183,7 +1183,7 @@
           if(accImg){
             var accC=document.createElement('canvas');
             accC.width=accImg.width;accC.height=accImg.height;
-            var ag=accC.getContext('2d');ag.drawImage(accImg,0,0);
+            var ag=accC.getContext('2d',{willReadFrequently:true});ag.drawImage(accImg,0,0);
             if(cfg.colors.head!=='original'){
               var ad=ag.getImageData(0,0,accC.width,accC.height);
               var hc=hexRgb(cfg.colors.head);
