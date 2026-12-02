@@ -1471,6 +1471,8 @@
     syncUI(); drawCharacter();
   });
 
+  [].forEach.call(document.querySelectorAll('.tira'),function(t,i){t.style.setProperty('--i',i)});
+
   /* ---------- 10h. las burbujas caen dentro del juego al bajar ---------- */
   [].forEach.call(document.querySelectorAll('[data-bubble-game]'),function(host){
     var src=host.querySelector('.aero-sources');if(!src||reduce)return;
