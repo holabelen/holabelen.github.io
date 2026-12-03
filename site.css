@@ -182,7 +182,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12
   .intro .claim{margin-top:28px}
   .index li a{grid-template-columns:1fr auto;gap:6px 16px;padding:16px 12px}
   .index .t{grid-column:1/3}
-  .index .k{display:none} .index .y{grid-column:2}
+  .index .d{grid-column:1} .index .k{display:block;grid-column:1;font-size:12px;opacity:.75;text-align:left} .index .y{grid-column:2;grid-row:2}
   .work{gap:96px}
   .proj figure{width:100%}
   .proj figure.panel img{height:78%}
