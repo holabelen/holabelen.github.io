@@ -1715,23 +1715,10 @@
   }
 })();
 
-/* ---------- 12. home: franja, formulario y lápiz ---------- */
+/* ---------- 12. home: formulario, estrella y raya del menú ---------- */
 (function(){
-  var EN=document.documentElement.lang==='en',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var EN=document.documentElement.lang==='en';
   var home=document.getElementById('home');if(!home)return;
-
-  /* los nombres se mueven con el scroll, nunca solos */
-  var filas=[].slice.call(home.querySelectorAll('.fila')),franja=home.querySelector('.franja'),pend=false;
-  function mover(){
-    pend=false;if(home.hidden)return;
-    var r=franja.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
-    var p=quieto?0:(innerHeight-r.top)*.32;
-    filas.forEach(function(f,i){var b=f.scrollWidth/5;f.style.transform='translateX('+(f.dataset.dir>0?-b-200+p*(1+i*.15):-p-60)+'px)'});
-  }
-  if(franja){
-    addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(mover)}},{passive:true});
-    addEventListener('resize',mover);addEventListener('hashchange',function(){setTimeout(mover,60)});mover();
-  }
 
   /* formulario: llega al correo con FormSubmit; si falla, deja el email a mano con el texto ya escrito */
   var form=home.querySelector('.hab-form');
@@ -1746,10 +1733,10 @@
     fetch('https://formsubmit.co/ajax/'+form.dataset.mail,{method:'POST',signal:corte.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:asunto,_template:'table',name:d.get('nombre').trim(),email:d.get('email').trim(),estudio:es,busca:q,message:d.get('mensaje').trim()})})
     .then(function(r){return r.json()}).then(function(r){
-      if(String(r.success)!=='true')throw 0;
+      if(String(r.success)!=='true')throw {act:/activ/i.test(r.message||'')};
       di(av.dataset.ok);form.reset();
-    }).catch(function(){
-      di(av.dataset.mal,true);
+    }).catch(function(er){
+      di(er&&er.act?av.dataset.act:av.dataset.mal,true);
       var l=document.createElement('a');l.textContent=form.dataset.mail;
       l.href='mailto:'+form.dataset.mail+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(d.get('mensaje').trim()+'\n\n'+(q?(EN?'Looking for: ':'Busco: ')+q+'\n':'')+d.get('nombre').trim()+(es?', '+es:''));
       av.appendChild(l);
@@ -1776,47 +1763,4 @@
   }
   addEventListener('scroll',function(){if(!pr){pr=true;requestAnimationFrame(raya)}},{passive:true});
   addEventListener('hashchange',function(){setTimeout(raya,80)});raya();
-
-  /* lápiz */
-  if(!matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px)').matches)return;
-  var T=EN?{l:'Draw on the page',g:'Eraser',x:'Erase all and close',c:['Black','Blue','Red','Yellow','Magenta']}:{l:'Pintar encima de la página',g:'Goma',x:'Borrar todo y cerrar',c:['Negro','Azul','Rojo','Amarillo','Magenta']};
-  var COL=['#0E0E0E','#1A1AEB','#E00000','#F0C000','#E5007E'],color=COL[1],goma=false,trazos=[],actual=null,on=false;
-  var cv=document.createElement('canvas');cv.className='pinta-lienzo';cv.setAttribute('aria-hidden','true');var cx=cv.getContext('2d');
-  var bar=document.createElement('div');bar.className='pinta fuera';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label',T.l);
-  function bt(cls,txt,dentro,extra){return '<button type="button" class="'+cls+'" aria-label="'+txt+'" title="'+txt+'" '+(extra||'')+'>'+dentro+'</button>'}
-  function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
-  bar.innerHTML=bt('p-lapiz',T.l,ico('M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4'),'aria-pressed="false"')
-    +bt('p-goma',T.g,ico('M8 20l-5-5L14 4l7 7-9 9H8zM9 9l7 7'),'aria-pressed="false"')
-    +COL.map(function(c,i){return bt('p-col',T.c[i],'','style="--c:'+c+'" data-c="'+c+'" aria-pressed="'+(c===color)+'"')}).join('')
-    +bt('p-x',T.x,ico('M6 6l12 12M18 6L6 18'));
-  home.appendChild(cv);home.appendChild(bar);
-  function dibuja(){
-    cx.clearRect(0,0,innerWidth,innerHeight);cx.lineCap=cx.lineJoin='round';cx.lineWidth=6;
-    trazos.forEach(function(t){cx.strokeStyle=t.c;cx.beginPath();t.p.forEach(function(q,i){cx[i?'lineTo':'moveTo'](q[0],q[1]-scrollY)});if(t.p.length===1)cx.lineTo(t.p[0][0]+.1,t.p[0][1]-scrollY);cx.stroke()});
-  }
-  function medir(){var k=devicePixelRatio||1;cv.width=innerWidth*k;cv.height=innerHeight*k;cx.setTransform(k,0,0,k,0,0);dibuja()}
-  function marca(){
-    bar.querySelector('.p-lapiz').setAttribute('aria-pressed',String(on&&!goma));bar.querySelector('.p-goma').setAttribute('aria-pressed',String(goma));
-    [].forEach.call(bar.querySelectorAll('.p-col'),function(b){b.setAttribute('aria-pressed',String(!goma&&b.dataset.c===color))});
-  }
-  function abrir(v){on=v;if(v)medir();document.documentElement.classList.toggle('pintando',v);bar.classList.toggle('abierta',v);marca()}
-  function cerrar(){trazos=[];actual=null;goma=false;abrir(false);dibuja()}
-  bar.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    if(b.matches('.p-lapiz')){if(on&&!goma)abrir(false);else{goma=false;abrir(true)}}
-    else if(b.matches('.p-goma')){goma=true;marca()}
-    else if(b.matches('.p-col')){color=b.dataset.c;goma=false;marca()}
-    else{cerrar();bar.querySelector('.p-lapiz').focus()}
-  });
-  function borra(x,y){trazos=trazos.filter(function(t){return !t.p.some(function(q,i){var a=t.p[i-1]||q,dx=q[0]-a[0],dy=q[1]-a[1],m=dx*dx+dy*dy,k=m?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/m)):0;return Math.hypot(a[0]+k*dx-x,a[1]+k*dy-y)<16})});dibuja()}
-  cv.addEventListener('pointerdown',function(e){
-    if(e.button)return;cv.setPointerCapture(e.pointerId);var x=e.clientX,y=e.clientY+scrollY;
-    if(goma){actual=true;borra(x,y)}else{actual={c:color,p:[[x,y]]};trazos.push(actual);dibuja()}
-  });
-  cv.addEventListener('pointermove',function(e){if(!actual)return;var x=e.clientX,y=e.clientY+scrollY;if(goma)borra(x,y);else{actual.p.push([x,y]);dibuja()}});
-  ['pointerup','pointercancel'].forEach(function(v){cv.addEventListener(v,function(){actual=null})});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&on)cerrar()});
-  addEventListener('scroll',function(){bar.classList.toggle('fuera',scrollY<innerHeight*.5||document.querySelector('.contact').getBoundingClientRect().top<innerHeight-60);if(trazos.length)dibuja()},{passive:true});
-  addEventListener('resize',function(){if(on||trazos.length)medir()});
-  addEventListener('hashchange',function(){if(home.hidden)cerrar()});
 })();
