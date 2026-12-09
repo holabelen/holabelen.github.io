@@ -270,7 +270,7 @@
 
   /* ---------- 10b. sobre mí: escalera, etiqueta que se pega y currículum que se despliega ---------- */
   if(!reduce&&'IntersectionObserver' in window){
-    var yo=document.querySelectorAll('.holatag, .yo-foto, .logo-pie');
+    var yo=document.querySelectorAll('.yo-dos, .logo-pie');
     if(yo.length){
       document.documentElement.classList.add('js-yo');
       [].forEach.call(document.querySelectorAll('.pliegos>li'),function(li,i){li.style.setProperty('--n',i)});
@@ -1755,6 +1755,16 @@
       av.appendChild(l);
     }).then(function(){clearTimeout(reloj);bt.disabled=false});
   });
+
+  /* estrella de Sobre mí: de pequeña a ahora */
+  var est=home.querySelector('.estrella');
+  if(est){
+    var pon=function(v){est.setAttribute('aria-pressed',String(v));est.setAttribute('aria-label',v?est.dataset.b:est.dataset.a)},fija=false;
+    est.addEventListener('click',function(e){if(e.detail&&matchMedia('(hover:hover)').matches){fija=!fija;pon(fija||est.matches(':hover'));return}pon(est.getAttribute('aria-pressed')!=='true')});
+    est.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pon(true)});
+    est.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fija)pon(false)});
+    [].forEach.call(home.querySelectorAll('.garabatos path'),function(p){p.setAttribute('pathLength','1')});
+  }
 
   /* la raya del menú sigue a la sección que se está viendo */
   var enl=[].slice.call(document.querySelectorAll('.site-head nav a[data-sec]')),pr=false;
