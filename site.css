@@ -64,7 +64,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .proj figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .proj figure.panel{display:flex;align-items:center;justify-content:center}
 .proj figure.panel img{width:auto;height:84%;object-fit:contain}
-.proj:hover figure img{transform:scale(1.025)}
+/* la ficha entera crece un 2 % hacia dentro, sin salirse de la pantalla; el "Ver" lo pone el cursor */
+.proj figure{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.proj.right figure{transform-origin:100% 50%} .proj.left figure{transform-origin:0 50%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.proj:hover figure{transform:scale(1.02)}}
+.con-cursor .proj:hover:not(:focus-visible) figure::after{opacity:0}
 .cap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:980px;padding-left:var(--gut);padding-right:var(--gutr)}
 .proj.left .cap{margin-left:12%} .proj.right .cap{margin-left:24%}
 .cap h3{margin:0;font-size:22px;line-height:1.15;font-stretch:125%;font-weight:800;text-transform:uppercase}
@@ -82,6 +86,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .contact p{margin:0 0 18px;font-size:18px;font-weight:500}
 .contact .mail{display:inline-block;font-size:clamp(20px,3.2vw,52px);line-height:1.05;font-stretch:125%;font-weight:800;letter-spacing:-.02em;word-break:break-all;border-bottom:3px solid transparent;transform-origin:left center;transition:border-color .2s,transform .32s cubic-bezier(.34,1.56,.64,1)}
 .contact .mail:hover{border-color:var(--blanco)}
+.contact .mail-pista{position:relative;min-height:34px;margin:14px 0 0;font-size:15px}
+.contact .mail-hint{transition:opacity .2s}
+.contact .mail-aviso{position:absolute;left:0;top:-4px;padding:6px 14px;background:var(--blanco);color:var(--azul);font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.contact .copiado .mail-hint{opacity:0}
+.contact .copiado .mail-aviso{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.contact .mail-aviso{transition:none;transform:none}}
 .social{list-style:none;display:flex;gap:20px;margin:48px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:56px;height:56px;border:2px solid var(--blanco);border-radius:50%;transition:background .2s}
 .social a:hover{background:rgba(255,255,255,.15)}
@@ -483,7 +493,7 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
   font:600 10px/1 var(--font);transition:transform .5s cubic-bezier(.4,0,.7,1),opacity .5s}
 .tira:first-child{border-left:0}
 .tira span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;padding-block:10px;white-space:nowrap}
-.tira:hover{background:rgba(255,255,255,.35)}
+.tira:hover{background:var(--azul);color:var(--blanco)}
 .tira:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
 .tira.arrancada{pointer-events:none;animation:none;color:transparent;
   background:linear-gradient(180deg,rgba(0,0,40,.55),rgba(0,0,40,0) 16px),linear-gradient(180deg,#1414C8,#1A1AEB 70%,#1D1DD6);
@@ -1049,3 +1059,5 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 .trabajo-tit{padding-top:clamp(28px,3vw,44px);margin-bottom:clamp(14px,1.6vw,22px)}
 /* Stüssy Aero: la home y el vestidor van seguidos, sin corte entre bloques */
 .plates > .plate.web + .aero-paint-plate{margin-top:calc(-1 * clamp(12px,1.4vw,24px));border-top:0;background:linear-gradient(180deg,#74F0FA 0,rgba(116,240,250,0) 220px),radial-gradient(ellipse at 50% 24%,#D2FCFF 0%,#74F0FA 55%,#43CFE8 100%)}
+/* en móvil el email cabe entero en una línea */
+@media (max-width:480px){.contact .mail{font-size:4.6vw;white-space:nowrap}}

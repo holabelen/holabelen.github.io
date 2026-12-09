@@ -1588,6 +1588,21 @@
       },380);
     },3000);
   }
+  /* primero la copia clásica (funciona en casi todos los navegadores dentro del clic) y, si no se puede, el portapapeles moderno */
+  function copiarTexto(texto,foco,bien,mal){
+    var hecho=false;
+    try{
+      var aux=document.createElement('textarea');
+      aux.value=texto;aux.setAttribute('readonly','');
+      aux.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.appendChild(aux);aux.focus({preventScroll:true});aux.select();aux.setSelectionRange(0,texto.length);
+      hecho=document.execCommand('copy');
+      document.body.removeChild(aux);foco.focus({preventScroll:true});
+    }catch(_e){hecho=false}
+    if(hecho){bien();return}
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function')navigator.clipboard.writeText(texto).then(bien,mal);
+    else mal();
+  }
   /* lengüeta que se arranca: el trozo cae con su giro y deja el hueco con el borde roto */
   function arrancar(b){
     if(b.classList.contains('arrancada'))return;
@@ -1639,28 +1654,35 @@
       function fallo(){
         marcarError(b.getAttribute('data-fail')||(EN?'Could not copy email to clipboard':'No se pudo copiar el email al portapapeles'));
       }
-      /* primero la copia clásica (funciona en casi todos los navegadores dentro del clic);
-         si no se puede, el portapapeles moderno; y si tampoco, la lengüeta se arranca igual
-         y el aviso enseña el email para escribirlo a mano */
-      var copiado=false;
-      try{
-        var aux=document.createElement('textarea');
-        aux.value=mail;aux.setAttribute('readonly','');
-        aux.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-        document.body.appendChild(aux);aux.focus();aux.select();aux.setSelectionRange(0,mail.length);
-        copiado=document.execCommand('copy');
-        document.body.removeChild(aux);b.focus({preventScroll:true});
-      }catch(_e){copiado=false}
-      if(copiado){aviso();return}
+      /* si el navegador no deja copiar, la lengüeta se arranca igual y el aviso enseña el email */
       function sinCopia(){
         arrancar(b);
         mostrarEstadoCartel(cartel,(EN?'Write to me: ':'Escríbeme a: ')+mail,false);
       }
-      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
-        navigator.clipboard.writeText(mail).then(aviso,sinCopia);
-      }else sinCopia();
+      copiarTexto(mail,b,aviso,sinCopia);
     });
   });
+
+  /* ---------- 10e. email de contacto: un clic lo copia y sale el aviso ---------- */
+  (function(){
+    var m=document.querySelector('.contact .mail'),pista=document.querySelector('.contact .mail-pista');
+    if(!m||!pista)return;
+    var av=pista.querySelector('.mail-aviso'),txt=m.textContent.trim(),reloj=0;
+    pista.hidden=false;
+    m.setAttribute('role','button');
+    m.setAttribute('aria-label',(EN?'Copy my email: ':'Copiar mi email: ')+txt);
+    m.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      copiarTexto(txt,m,function(){
+        clearTimeout(reloj);
+        av.textContent='';void av.offsetWidth;av.textContent=EN?'Email copied':'Email copiado';
+        pista.classList.add('copiado');
+        reloj=setTimeout(function(){pista.classList.remove('copiado');av.textContent=''},2600);
+      },function(){location.href=m.href});
+    });
+    m.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();m.click()}});
+  })();
 
   /* ---------- 10c. home de Stüssy en un navegador que se recorre sola ---------- */
   [].forEach.call(document.querySelectorAll('.browser .view'),function(v){
@@ -1682,11 +1704,11 @@
   /* ---------- 11. cursor con "Ver" encima de los proyectos (solo ratón) ---------- */
   if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     var cur=document.createElement('div');cur.className='cursor';cur.setAttribute('aria-hidden','true');cur.innerHTML='<span>'+(EN?'View':'Ver')+'</span>';
-    document.body.appendChild(cur);
+    document.body.appendChild(cur);document.documentElement.classList.add('con-cursor');
     var cx=-100,cy=-100,tx=-100,ty=-100;
     document.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;
-      var t=e.target.closest&&e.target.closest('.ph-grid button, .case .plates img');
-      cur.classList.toggle('grande',!!t);cur.classList.toggle('sobre-azul',!!(e.target.closest&&e.target.closest('.saludo,.contact,.next,.proj figure')));
+      var t=e.target.closest&&e.target.closest('.ph-grid button, .case .plates img, .proj figure');
+      cur.classList.toggle('grande',!!t);cur.classList.toggle('sobre-azul',!!(e.target.closest&&e.target.closest('.saludo,.contact,.next')));
     },{passive:true});
     document.addEventListener('mouseleave',function(){tx=ty=-100});
     (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})();
