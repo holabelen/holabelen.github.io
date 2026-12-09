@@ -1021,3 +1021,15 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 }
 ::view-transition-group(project-cover) { animation-duration: .36s; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* presentación grande, lista de lo que hago y logo gigante al pie (dic 2026) */
+.manifiesto{padding-block:clamp(72px,10vw,140px) clamp(40px,6vw,80px)}
+.manifiesto p{margin:0;max-width:24ch;font-size:clamp(28px,4.4vw,62px);line-height:1.06;font-weight:700;letter-spacing:-.025em;color:var(--negro)}
+.servicios{padding-block:clamp(64px,9vw,120px)}
+.servicios ul{list-style:none;margin:0;padding:0;border-top:1px solid #d9d9de}
+.servicios li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;padding:26px 0;border-bottom:1px solid #d9d9de}
+.servicios h3{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.02;font-weight:700;letter-spacing:-.02em;color:var(--azul)}
+.servicios p{margin:0;max-width:52ch;font-size:16px;line-height:1.5}
+.contact .logo-xl{display:block;width:100%;height:auto;margin-top:clamp(56px,8vw,110px);padding-inline:var(--gutr);box-sizing:border-box}
+@media (max-width:820px){.servicios li{grid-template-columns:1fr;gap:8px;padding:20px 0}.manifiesto p{max-width:none}}
+@media print{.contact .logo-xl{display:none}}
