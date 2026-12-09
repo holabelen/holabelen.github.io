@@ -1,0 +1,47 @@
+# Copia la web publicada al repo gemelo de Google AI Studio (holabelen/portfolio-aistudio)
+# cada vez que se sube algo a main. No borra nada de allí: los archivos propios de AI Studio
+# (package.json, server.js, metadata.json, public/, src/, imágenes que añadas) se conservan.
+# Necesita el secret AISTUDIO_TOKEN: token fine-grained con permiso Contents: Read and write
+# solo sobre holabelen/portfolio-aistudio.
+name: Sincronizar con AI Studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-aistudio
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Web publicada
+        uses: actions/checkout@v4
+        with:
+          path: web
+
+      - name: Repo de AI Studio
+        uses: actions/checkout@v4
+        with:
+          repository: holabelen/portfolio-aistudio
+          token: ${{ secrets.AISTUDIO_TOKEN }}
+          path: aistudio
+
+      - name: Copiar la web encima (sin borrar lo de AI Studio)
+        run: rsync -a --exclude '.git' --exclude '.github' web/ aistudio/
+
+      - name: Subir si hay cambios
+        working-directory: aistudio
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "AI Studio ya estaba al día"
+          else
+            git commit -m "Sync desde la web: ${GITHUB_SHA::7}"
+            git push
+          fi
