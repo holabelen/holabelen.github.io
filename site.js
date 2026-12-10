@@ -79,12 +79,12 @@
 
   /* ---------- 5. móvil con el feed de @losietattoomurcia (enero a mayo de 2026) ---------- */
   var FEED=[["01","2026-01-04",0],["02","2026-01-05",0],["03","2026-01-07",1],["04","2026-01-08",0],["05","2026-01-11",0],["06","2026-01-15",0],["07","2026-01-19",1],["08","2026-01-23",1],["09","2026-01-26",0],["10","2026-01-27",1],["11","2026-02-02",0],["12","2026-02-06",1],["13","2026-02-08",0],["14","2026-02-16",1],["15","2026-02-20",0],["16","2026-02-23",1],["17","2026-03-02",0],["18","2026-03-09",0],["19","2026-03-17",0],["20","2026-03-24",0],["21","2026-03-26",0],["22","2026-04-01",0],["23","2026-04-05",1],["24","2026-04-12",0],["25","2026-04-14",0],["26","2026-04-16",0],["27","2026-04-20",1],["28","2026-04-20",0],["29","2026-04-22",0],["30","2026-04-28",0],["31","2026-04-30",0],["32","2026-05-05",0],["33","2026-05-08",0],["34","2026-05-12",0],["35","2026-05-15",0],["36","2026-05-19",0],["37","2026-05-21",0],["38","2026-05-25",0],["39","2026-05-26",0],["40","2026-05-27",0],["41","2026-05-29",1]];
-  /* selección: lo mejor del perfil, mitad diseño (carruseles, portadas de reels) y mitad fotografía */
-  var ELEGIDAS=['01','02','04','07','08','14','15','17','19','21','25','31','32','33','36','38','39','40'];
+  /* selección y orden a propósito: en cada fila, una pieza gráfica, un tatuaje fino y uno oscuro; el rojo va saltando de lado */
+  var ELEGIDAS=['38','39','33', '17','37','40', '06','19','36', '26','01','25', '02','30','15', '34','07','11'];
   var MES=EN?['Jan','Feb','Mar','Apr','May']:['Ene','Feb','Mar','Abr','May'];
   var MESL=EN?['January','February','March','April','May']:['enero','febrero','marzo','abril','mayo'];
-  var T=EN?{all:'All',post:'Post',reel:'Reel',back:'Back to profile',posts:'posts',months:'months',picked:'picked',bio:'Tattoo studio · Murcia',follow:'Following',msg:'Message',filter:'Filter by month',title:'Posts'}
-          :{all:'Todo',post:'Publicación',reel:'Reel',back:'Volver al perfil',posts:'publicaciones',months:'meses',picked:'elegidas',bio:'Estudio de tatuaje · Murcia',follow:'Siguiendo',msg:'Mensaje',filter:'Filtrar por mes',title:'Publicaciones'};
+  var T=EN?{all:'All',post:'Post',reel:'Reel',back:'Back to profile',posts:'posts',picked:'picked',bio:'Tattoo studio · Murcia',bioA:'Tattoo training',sw:'Switch account',follow:'Following',msg:'Message',filter:'Filter by month',title:'Posts'}
+          :{all:'Todo',post:'Publicación',reel:'Reel',back:'Volver al perfil',posts:'publicaciones',picked:'elegidas',bio:'Estudio de tatuaje · Murcia',bioA:'Formación para tatuadores',sw:'Cambiar de cuenta',follow:'Siguiendo',msg:'Mensaje',filter:'Filtrar por mes',title:'Publicaciones'};
   function fecha(d){var m=+d.slice(5,7),dd=+d.slice(8,10);return EN?MESL[m-1]+' '+dd+', 2026':dd+' de '+MESL[m-1]+' de 2026'}
   var I={
     signal:'<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>',
@@ -105,23 +105,33 @@
     back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4 7 12l8 8"/></svg>',
     monograma:'<svg class="lt-mark" viewBox="0 0 107.65 151.18" aria-hidden="true"><path fill="currentColor" d="M83.83 151.18 L0 151.18 L0 .24 L17.44 .24 L17.91 135.42 L83.83 135.18 Z"/><path fill="currentColor" d="M52.98 0 L107.65 0 L107.65 150.94 L98.33 150.94 L97.15 9.55 L52.04 9.31 L52.04 0 Z"/></svg>'
   };
-  var SEL=FEED.filter(function(p){return ELEGIDAS.indexOf(p[0])>-1}).reverse();
+  var SEL=ELEGIDAS.map(function(n){return FEED.filter(function(p){return p[0]===n})[0]}), REELS=FEED.filter(function(p){return p[2]}).length;
+  /* las dos cuentas que llevó; se cambia tocando el nombre, como en Instagram */
+  var ACAD=[["a1","2026-03-25",1],["a2","2026-02-13",1],["a3","2026-01-28",1],["a4","2026-02-18",1],["a5","2026-01-21",1],["a6","2026-04-05",0]];
+  var CUENTAS=[
+    {u:'losietattoomurcia',n:'Losie Tattoo',bio:T.bio,dir:'losie',sel:SEL,st:[['41',T.posts],[REELS,'reels'],[SEL.length,T.picked]]},
+    {u:'losietattooacademy',n:'Losie Tattoo Academy',bio:T.bioA,dir:'academy',sel:ACAD,roja:1,st:[['6',T.posts],['5','reels']]}
+  ];
   document.querySelectorAll('[data-feed]').forEach(function(ph){
-    var base=ph.getAttribute('data-feed'), screen=ph.querySelector('.ph-screen');
+    var raiz=ph.getAttribute('data-feed').replace('losie/',''), screen=ph.querySelector('.ph-screen');
+    function pinta(q,foco){
+    var C=CUENTAS[q], SEL=C.sel, base=raiz+C.dir+'/';
+    screen.classList.toggle('roja',!!C.roja);
     var high=function(m){var p=m?SEL.filter(function(x){return +x[1].slice(5,7)===m}).pop():SEL[0];return p?base+p[0]+'.webp':''};
     var h='<div class="ph-status" aria-hidden="true"><span class="ph-time">9:41</span><span class="ph-island"></span><span class="ph-sig">'+I.signal+I.wifi+I.bat+'</span></div>'
-      +'<div class="ph-bar" aria-hidden="true"><b>losietattoomurcia</b>'+I.down+'<span class="ph-sp"></span>'+I.plus+I.menu+'</div>'
+      +'<div class="ph-bar"><button type="button" class="ph-cta" aria-expanded="false" aria-label="'+T.sw+', '+C.u+'"><b>'+C.u+'</b>'+I.down+'</button><span class="ph-sp"></span>'+I.plus+I.menu+'</div>'
       +'<div class="ph-scroll" tabindex="-1">'
-      +'<div class="ph-prof"><span class="ph-avatar" aria-hidden="true">'+I.monograma+'</span><ul class="ph-stats"><li><b>41</b>'+T.posts+'</li><li><b>5</b>'+T.months+'</li><li><b>'+SEL.length+'</b>'+T.picked+'</li></ul></div>'
-      +'<p class="ph-bio"><b>Losie Tattoo</b>'+T.bio+'</p>'
+      +'<div class="ph-prof"><span class="ph-avatar" aria-hidden="true">'+I.monograma+'</span><ul class="ph-stats">'+C.st.map(function(s){return '<li><b>'+s[0]+'</b>'+s[1]+'</li>'}).join('')+'</ul></div>'
+      +'<p class="ph-bio"><b>'+C.n+'</b>'+C.bio+'</p>'
       +'<div class="ph-btns" aria-hidden="true"><span>'+T.follow+' '+I.down+'</span><span>'+T.msg+'</span></div>'
       +'<div class="ph-high" role="toolbar" aria-label="'+T.filter+'"></div>'
       +'<div class="ph-tabs" aria-hidden="true"><span class="on">'+I.grid+'</span><span>'+I.reels+'</span><span>'+I.tag+'</span></div>'
       +'<div class="ph-grid"></div></div>'
       +'<div class="ph-nav" aria-hidden="true">'+I.home+I.search+I.plus+I.reels+'<span class="ph-me">'+I.monograma+'</span></div>'
       +'<div class="ph-view" hidden><div class="ph-vbar"><button type="button" class="ph-back" aria-label="'+T.back+'">'+I.back+'</button><b>'+T.title+'</b></div>'
-      +'<div class="ph-vuser"><span class="ph-avatar" aria-hidden="true">'+I.monograma+'</span><b>losietattoomurcia</b></div><div class="ph-vimg"><img alt=""></div>'
-      +'<div class="ph-acts" aria-hidden="true">'+I.heart+I.chat+I.send+'<span class="ph-sp"></span>'+I.save+'</div><p class="ph-cap"></p></div>';
+      +'<div class="ph-vuser"><span class="ph-avatar" aria-hidden="true">'+I.monograma+'</span><b>'+C.u+'</b></div><div class="ph-vimg"><img alt=""></div>'
+      +'<div class="ph-acts" aria-hidden="true">'+I.heart+I.chat+I.send+'<span class="ph-sp"></span>'+I.save+'</div><p class="ph-cap"></p></div>'
+      +'<div class="ph-sheet" hidden><div class="ph-hoja" role="group" aria-label="'+T.sw+'">'+CUENTAS.map(function(c,k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===q)+'"><span class="ph-avatar'+(c.roja?' roja':'')+'" aria-hidden="true">'+I.monograma+'</span><b>'+c.u+'</b></button>'}).join('')+'</div></div>';
     screen.innerHTML=h;
     var grid=screen.querySelector('.ph-grid'), hl=screen.querySelector('.ph-high'), view=screen.querySelector('.ph-view'), sc=screen.querySelector('.ph-scroll');
     [T.all].concat(MES).forEach(function(l,m){
@@ -141,12 +151,21 @@
       b.innerHTML='<img src="'+base+p[0]+'.webp" alt="" loading="lazy">'+(p[2]?'<span class="ph-reel" aria-hidden="true">'+I.reels+'</span>':'');
       b.addEventListener('click',function(){
         var im=view.querySelector('.ph-vimg img');im.src=base+p[0]+'.webp';im.alt=(p[2]?T.reel:T.post)+', '+fecha(p[1]);
-        view.querySelector('.ph-cap').innerHTML='<b>losietattoomurcia</b> '+(p[2]?T.reel:T.post)+' · '+fecha(p[1]);
+        view.querySelector('.ph-cap').innerHTML='<b>'+C.u+'</b> '+(p[2]?T.reel:T.post)+' · '+fecha(p[1]);
         view.hidden=false;view.querySelector('.ph-back').focus();
       });
       grid.appendChild(b);
     });
     view.querySelector('.ph-back').addEventListener('click',function(){view.hidden=true;sc.focus({preventScroll:true})});
+    var cta=screen.querySelector('.ph-cta'), hoja=screen.querySelector('.ph-sheet');
+    function abre(s){hoja.hidden=!s;cta.setAttribute('aria-expanded',s?'true':'false');if(s)hoja.querySelector('button').focus({preventScroll:true})}
+    cta.addEventListener('click',function(){abre(hoja.hidden)});
+    hoja.addEventListener('click',function(e){var b=e.target.closest('button');if(!b){abre(false);return}
+      if(+b.dataset.k===q){abre(false);cta.focus({preventScroll:true})}else pinta(+b.dataset.k,true)});
+    hoja.addEventListener('keydown',function(e){if(e.key==='Escape'){abre(false);cta.focus({preventScroll:true})}});
+    if(foco)cta.focus({preventScroll:true});
+    }
+    pinta(0);
     /* inclinación suave siguiendo el ratón */
     if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
       var fr=ph.querySelector('.ph-frame');
@@ -1763,4 +1782,59 @@
   }
   addEventListener('scroll',function(){if(!pr){pr=true;requestAnimationFrame(raya)}},{passive:true});
   addEventListener('hashchange',function(){setTimeout(raya,80)});raya();
+})();
+
+/* ---------- 13. piezas que se tocan: rótulo de Señalética y app de Pictogramas ---------- */
+(function(){
+  var EN=document.documentElement.lang==='en';
+
+  /* rótulo: el pictograma elegido aparece montado en la fachada */
+  [].forEach.call(document.querySelectorAll('[data-rotulo]'),function(r){
+    var cara=r.querySelector('.rot-cara'),nom=r.querySelector('.rot-nombre'),bs=[].slice.call(r.querySelectorAll('.rot-pictos button')),base=cara.getAttribute('src').replace(/\d\d\.webp$/,''),turno=0;
+    function pre(b){var i=new Image();i.src=base+b.dataset.n+'.webp';return i}
+    bs.forEach(function(b){
+      b.addEventListener('pointerenter',function(){pre(b)});
+      b.addEventListener('click',function(){
+        var t=++turno,i=pre(b);bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});nom.textContent=b.title;
+        function pon(){if(t!==turno)return;cara.src=i.src;cara.classList.remove('cambia');void cara.offsetWidth;cara.classList.add('cambia')}
+        if(i.decode)i.decode().then(pon,pon);else i.onload=pon;
+      });
+    });
+  });
+
+  /* app de urgencias: el paciente señala, el profesional lee y contesta */
+  [].forEach.call(document.querySelectorAll('[data-urgencias]'),function(q){
+    var base=q.dataset.base,P=EN?['','Head','Chest','Abdomen','Fever','Trouble breathing','Dizziness','Nausea and vomiting','Pregnancy','Regular medication','Fracture','Urgent','I need an interpreter','Wait here','I am going to examine you','Blood test','Do not eat or drink']
+      :['','Cabeza','Pecho','Abdomen','Fiebre','Dificultad para respirar','Mareo','Náuseas y vómitos','Embarazo','Medicación habitual','Fractura','Urgente','Necesito intérprete','Espere aquí','Voy a examinarle','Análisis de sangre','No comer ni beber'];
+    var T=EN?{q:['You are the patient','You are the patient','Now you are the doctor','Now you are the doctor','The patient again'],t:['Point to where it hurts, what you feel and how much.','Add anything they should know, or ask for an interpreter.','You see everything the patient marked at a glance.','Answer without talking. Choose what happens next.','They know what comes next, and nobody has said a word.'],s:'Next',a:'Back',r:'Start again',d:'Pain',de:' out of 5',v:'Nothing marked'}
+      :{q:['Eres el paciente','Eres el paciente','Ahora eres el médico','Ahora eres el médico','Otra vez el paciente'],t:['Señala dónde te duele, qué sientes y cuánto.','Añade lo que deban saber o pide un intérprete.','Ves de un vistazo todo lo que ha marcado el paciente.','Contesta sin hablar. Elige qué va a pasar.','Ya sabe qué viene ahora, y nadie ha dicho una palabra.'],s:'Siguiente',a:'Atrás',r:'Empezar de nuevo',d:'Dolor',de:' de 5',v:'Nada marcado'};
+    var paso=0,sel={},dolor=0,resp=0;
+    var caja=document.createElement('div');caja.className='urg-caja';
+    caja.innerHTML='<div class="urg-txt" aria-live="polite"><b></b><p></p></div><div class="urg-tab"><div class="urg-pan"></div></div>';
+    q.appendChild(caja);var txt=caja.querySelector('.urg-txt'),pan=caja.querySelector('.urg-pan');
+    function dos(n){return (n<10?'0':'')+n}
+    function fig(n){return '<img class="c" src="'+base+'c'+dos(n)+'.webp" alt="" width="96" height="96"><img class="o" src="'+base+'o'+dos(n)+'.webp" alt="" width="96" height="96">'}
+    function cas(n,red){var on=red?resp===n:!!sel[n];return '<button type="button" class="urg-c'+(red?' red':'')+'" data-p="'+n+'" aria-pressed="'+on+'" aria-label="'+P[n]+'" title="'+P[n]+'">'+fig(n)+'</button>'}
+    function fila(ns,extra){return '<div class="urg-f">'+ns.map(function(n){return cas(n)}).join('')+(extra||'')+'</div>'}
+    function barras(fijo){var h='';for(var i=1;i<=5;i++){var a=' style="--h:'+(i*20)+'%"';h+=fijo?'<i'+(i<=dolor?' class="on"':'')+a+'></i>':'<button type="button" data-d="'+i+'"'+(i<=dolor?' class="on"':'')+a+' aria-pressed="'+(i===dolor)+'" aria-label="'+T.d+' '+i+T.de+'"></button>'}return '<div class="urg-b'+(fijo?' fijo" role="img" aria-label="'+T.d+' '+dolor+T.de:'" role="group" aria-label="'+T.d)+'">'+h+'</div>'}
+    function pinta(foco){
+      txt.querySelector('b').textContent=T.q[paso];txt.querySelector('p').textContent=T.t[paso];
+      var m=Object.keys(sel).filter(function(k){return sel[k]}),listo=paso===0?(m.length||dolor):paso===3?resp:true,c;
+      if(paso===0)c=fila([1,2,3])+fila([4,5,6,7],barras());
+      else if(paso===1)c=fila([8,9,10])+fila([11,12]);
+      else if(paso===2)c='<div class="urg-f cen">'+(m.length?m.map(function(k){return '<span class="urg-c" role="img" aria-label="'+P[k]+'" title="'+P[k]+'">'+fig(+k)+'</span>'}).join(''):'<span class="sr">'+T.v+'</span>')+'</div><div class="urg-f cen">'+barras(true)+'</div>';
+      else if(paso===3)c='<div class="urg-f cen">'+[13,14,15,16].map(function(n){return cas(n,true)}).join('')+'</div>';
+      else c='<div class="urg-f cen"><span class="urg-c red gra" role="img" aria-label="'+P[resp]+'">'+fig(resp)+'</span></div>';
+      pan.innerHTML='<div class="urg-top"><button type="button" class="urg-at" aria-label="'+T.a+'"'+(paso?'':' disabled')+'>‹</button><span aria-hidden="true">'+[0,1,2,3,4].map(function(i){return '<i'+(i===paso?' class="on"':'')+'></i>'}).join('')+'</span></div><div class="urg-cu">'+c+'</div><button type="button" class="urg-ok" aria-label="'+(paso===4?T.r:T.s)+'"'+(listo?'':' disabled')+'>'+(paso===4?'↻':paso===0||paso===1?'✓':'→')+'</button>';
+      if(foco){var f=pan.querySelector(foco);if(f)f.focus({preventScroll:true})}
+    }
+    pan.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.p){var n=+b.dataset.p;if(b.classList.contains('red'))resp=resp===n?0:n;else sel[n]=!sel[n];pinta('[data-p="'+n+'"]')}
+      else if(b.dataset.d){var d=+b.dataset.d;dolor=dolor===d?0:d;pinta('[data-d="'+d+'"]')}
+      else if(b.classList.contains('urg-at')){paso--;pinta('.urg-ok')}
+      else{if(paso===4){paso=0;sel={};dolor=0;resp=0}else paso++;pinta(paso===3?'[data-p]':'.urg-ok:not([disabled]),[data-p]')}
+    });
+    pinta();
+  });
 })();
