@@ -4,6 +4,18 @@
 (function(){
   var doc=document.documentElement, lang=doc.lang||'es', EN=lang==='en';
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* portada: el cartel llega hecho una bola y se despliega; si el vídeo no puede con ello, el cartel sale tal cual */
+  (function(){
+    var c=document.querySelector('.cartel-hero .cartel'),v=c&&c.querySelector('.cartel-fx');
+    if(!v||reduce||!v.canPlayType||!v.canPlayType('video/webm; codecs="vp9"'))return;
+    var hecho=false;function fin(){if(hecho)return;hecho=true;c.classList.remove('fx');try{v.pause()}catch(e){}v.hidden=true}
+    c.classList.add('fx');
+    v.addEventListener('ended',fin);v.addEventListener('error',fin);
+    var suena=false;v.addEventListener('playing',function(){suena=true});
+    var p=v.play();if(p&&p.catch)p.catch(fin);
+    setTimeout(function(){if(!suena)fin()},2500);setTimeout(fin,7000);
+  })();
   var home=document.getElementById('home');
   var cases=[].slice.call(document.querySelectorAll('.case'));
   var ids=cases.map(function(c){return c.id});
@@ -1762,15 +1774,8 @@
     }).then(function(){clearTimeout(reloj);bt.disabled=false});
   });
 
-  /* estrella de Sobre mí: de pequeña a ahora */
-  var est=home.querySelector('.estrella');
-  if(est){
-    var pon=function(v){est.setAttribute('aria-pressed',String(v));est.setAttribute('aria-label',v?est.dataset.b:est.dataset.a)},fija=false;
-    est.addEventListener('click',function(e){if(e.detail&&matchMedia('(hover:hover)').matches){fija=!fija;pon(fija||est.matches(':hover'));return}pon(est.getAttribute('aria-pressed')!=='true')});
-    est.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pon(true)});
-    est.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!fija)pon(false)});
-    [].forEach.call(home.querySelectorAll('.garabatos path'),function(p){p.setAttribute('pathLength','1')});
-  }
+  /* garabatos de Sobre mí: se dibujan al entrar */
+  [].forEach.call(home.querySelectorAll('.garabatos path'),function(p){p.setAttribute('pathLength','1')});
 
   /* la raya del menú sigue a la sección que se está viendo */
   var enl=[].slice.call(document.querySelectorAll('.site-head nav a[data-sec]')),pr=false;

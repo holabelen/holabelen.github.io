@@ -1398,3 +1398,27 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 
 .duo.entero img{aspect-ratio:4/3} @media (max-width:820px){.duo.entero{grid-template-columns:1fr}}
 .duo.cuadro img{aspect-ratio:3/4;object-fit:cover}
+
+/* portada: el cartel llega arrugado y se despliega (vídeo con transparencia) */
+.cartel-fx{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .cartel.fx{visibility:hidden;animation:none!important}
+  .cartel.fx .cartel-fx{display:block;visibility:visible;position:absolute;left:50%;top:50%;width:166.667%;height:auto;aspect-ratio:4/5;transform:translate(-50%,-50%);pointer-events:none;z-index:7;object-fit:contain}
+}
+@media print{.cartel-fx{display:none!important}}
+
+/* Sobre mí: las dos fotos a la vista y la foto de dibujar sin nada encima */
+.yo-azul2{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vw,44px);padding:clamp(28px,4vw,64px)}
+.yo-azul2 .yo-hola{position:relative;z-index:1;margin:0;text-align:center;font:400 clamp(40px,4.6vw,72px)/.95 "Belen Manuscrita",cursive;-webkit-text-stroke:.02em currentColor;color:var(--blanco);transform:rotate(-3deg)!important}
+.yo-par{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,36px);align-items:start}
+.yo-foto{margin:0;text-align:center}
+.yo-par .estrella{display:block;position:relative;width:100%;max-width:none;aspect-ratio:1}
+.yo-par .estrella img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none}
+.yo-foto figcaption{margin-top:8px;font:400 clamp(26px,2.8vw,42px)/1 "Belen Manuscrita",cursive;-webkit-text-stroke:.02em currentColor}
+.yo-cuaderno{display:block;min-height:clamp(480px,50vw,760px);background:var(--negro)}
+.yo-cuaderno>img{object-position:50% 42%}
+@media (max-width:820px){.yo-cuaderno{min-height:92vw} .yo-azul2{min-height:0}}
+.yo-azul2{align-items:stretch;place-items:stretch}
+.yo-par{width:100%;max-width:600px;margin-inline:auto}
+@media (max-width:820px){.yo-azul2{padding:36px 24px 44px} .yo-foto figcaption{font-size:clamp(24px,6.4vw,34px)}}
+.yo-azul2 .garabatos path:nth-child(4),.yo-azul2 .garabatos path:nth-child(5){display:none}
