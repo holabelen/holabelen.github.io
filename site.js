@@ -5,6 +5,9 @@
   var doc=document.documentElement, lang=doc.lang||'es', EN=lang==='en';
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* vídeos de las fichas: quietos si prefieres menos movimiento */
+  [].forEach.call(document.querySelectorAll('.proj video'),function(v){if(reduce){v.removeAttribute('autoplay');v.pause()}});
+
   /* portada: el cartel llega hecho una bola y se despliega; si el vídeo no puede con ello, el cartel sale tal cual */
   (function(){
     var c=document.querySelector('.cartel-hero .cartel'),v=c&&c.querySelector('.cartel-fx');
