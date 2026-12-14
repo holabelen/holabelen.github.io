@@ -1424,3 +1424,13 @@ span.w{font-family:"Belen Manuscrita",cursive;font-size:24cqw;line-height:1;whit
 .yo-azul2 .garabatos path:nth-child(4),.yo-azul2 .garabatos path:nth-child(5){display:none}
 
 .work .proj figure video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* cartel: foto de estudio pegada, recortada a mano sobre la mancha azul */
+.cartel-foto img{left:50%;bottom:2.4cqw;height:49cqw;width:auto;transform:translateX(-50%) rotate(-1.6deg);transform-origin:50% 100%;clip-path:polygon(0.4% 1.2%,18% .2%,37% 1.1%,56% .1%,78% 1%,99.4% .4%,99.8% 22%,99% 47%,99.7% 71%,99.1% 99.2%,80% 99.8%,61% 98.9%,41% 99.7%,20% 99%,.3% 99.6%,.8% 74%,.1% 49%,.9% 24%);filter:none;box-shadow:none}
+.cartel-foto{filter:drop-shadow(0 .8cqw 1cqw rgba(0,0,50,.32))}
+/* la raya de cada título mide justo lo que la última palabra */
+.case-head h1::after{content:none;display:none}
+.case-head h1{padding-bottom:.34em}
+.case-head h1 .ult{position:relative;display:inline-block}
+.case-head h1 .ult::after{content:"";position:absolute;left:0;right:0;bottom:-.27em;height:.2em;background:var(--azul);-webkit-mask:var(--raya) center/100% 100% no-repeat;mask:var(--raya) center/100% 100% no-repeat}
+@media (prefers-reduced-motion:no-preference){.case-head h1 .ult::after{animation:raya .7s .25s cubic-bezier(.3,.7,.2,1) backwards}}
