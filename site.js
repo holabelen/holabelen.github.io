@@ -949,10 +949,12 @@
             +'<div class="paint-models" role="group" aria-label="'+L.modelsLabel+'">'+L.models.map(function(m){
               return '<button type="button" class="paint-mbtn" data-p-model="'+m.id+'" aria-pressed="'+(m.id===cfg.model?'true':'false')+'">'+m.name+'</button>';
             }).join('')+'</div>'
-            +'<button type="button" class="paint-qbtn" data-p-cycle>↻ '+L.cycle+'</button>'
-            +'<button type="button" class="paint-qbtn" data-p-auto aria-pressed="false">⟳ '+L.auto+'</button>'
-            +'<button type="button" class="paint-qbtn" data-p-rand>✦ '+L.random+'</button>'
-            +'<button type="button" class="paint-qbtn" data-p-reset>↺ '+L.reset+'</button>'
+            +'<div class="paint-actions">'
+            +'<button type="button" class="paint-qbtn" data-p-cycle>'+L.cycle+'</button>'
+            +'<button type="button" class="paint-qbtn" data-p-auto aria-pressed="false">'+L.auto+'</button>'
+            +'<button type="button" class="paint-qbtn" data-p-rand>'+L.random+'</button>'
+            +'<button type="button" class="paint-qbtn" data-p-reset>'+L.reset+'</button>'
+            +'</div>'
           +'</div>'
         +'</div>'
         +'<div class="paint-body">'
