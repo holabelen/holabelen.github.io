@@ -1133,106 +1133,61 @@
       }
     }
 
+    /* capas recortadas por segmentación: cada prenda es una pieza limpia y se apila sin parches por filas */
+    var capaImg={}, capaTint={};
+    function capaUrl(kind,id,m){return BASE+'img/aero-paint/capas/'+kind+'-'+(id?id+'-':'')+m+'.webp'}
+    function pideCapa(url){
+      if(capaImg[url])return capaImg[url].ok;
+      var im=new Image();capaImg[url]=im;
+      im.onload=function(){im.ok=true;if(rawReady){rebuildSheet();drawCharacter();poke()}};
+      im.src=url;return false;
+    }
+    function tinte(url,hex,shoes){
+      var key=url+'|'+hex,im=capaImg[url];
+      if(capaTint[key])return capaTint[key];
+      var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+      var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+      var d=g.getImageData(0,0,c.width,c.height),p=d.data,n=p.length/4,i,hist=new Uint32Array(256),tot=0;
+      for(i=0;i<n;i++){if(p[i*4+3]>200){hist[Math.round(.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2])]++;tot++}}
+      var acc=0,med=128;for(i=0;i<256;i++){acc+=hist[i];if(acc>=tot/2){med=i;break}}
+      med/=255;var t=hexRgb(hex),gain=med<.28?2.4:med<.45?1.5:1.15;
+      for(i=0;i<n;i++){
+        var k=i*4;if(p[k+3]<8)continue;
+        var r=p[k],gg=p[k+1],b=p[k+2],L=(.299*r+.587*gg+.114*b)/255,dl=L-med;
+        var nr=t[0]+dl*gain*255,ng=t[1]+dl*gain*255,nb=t[2]+dl*gain*255;
+        var keep=Math.max(0,Math.min(1,(Math.abs(dl)-.3)*3))*.75;
+        if(shoes&&L>.8&&Math.max(r,gg,b)-Math.min(r,gg,b)<28)keep=.92;
+        p[k]=Math.max(0,Math.min(255,nr+(r-nr)*keep));
+        p[k+1]=Math.max(0,Math.min(255,ng+(gg-ng)*keep));
+        p[k+2]=Math.max(0,Math.min(255,nb+(b-nb)*keep));
+      }
+      g.putImageData(d,0,0);return capaTint[key]=c;
+    }
+    function layerSheets(){
+      var m=cfg.model,need=[
+        {u:capaUrl('piernas',cfg.bottom,m)},
+        {u:capaUrl('zapas',cfg.shoes,m),c:cfg.colors.shoes,s:1},
+        {u:capaUrl('abajo',cfg.bottom,m),c:cfg.colors.bottom},
+        {u:capaUrl('brazos',cfg.top,m)},
+        {u:capaUrl('arriba',cfg.top,m),c:cfg.colors.top},
+        {u:capaUrl('cabeza',null,m)}
+      ],ok=true;
+      need.forEach(function(x){if(!pideCapa(x.u))ok=false});
+      if(!ok)return null;
+      return need.map(function(x){return x.c&&x.c!=='original'?tinte(x.u,x.c,x.s):capaImg[x.u]});
+    }
     function rebuildSheet(){
       if(!rawReady)return;
       dressedCtx.clearRect(0,0,dressedCanvas.width,dressedCanvas.height);
 
       var mKey=cfg.model;
-      var topOwner=TOP_OWNER[cfg.top]||'eyeball';
-      var botOwner=BOT_OWNER[cfg.bottom]||'eyeball';
-      var shoeOwner=SHOE_OWNER[cfg.shoes]||'eyeball';
 
-      var baseHolder=srcHolders[mKey];
-      var topHolder=srcHolders[topOwner];
-      var botHolder=srcHolders[botOwner];
-      var shoeHolder=srcHolders[shoeOwner];
-      if(!baseHolder||!topHolder||!botHolder||!shoeHolder)return;
-
-      var lightSkinModel=(mKey==='varsity'||mKey==='hoodie'||mKey==='raglan');
-      var shortSleeve=(cfg.top==='tee-blue'||cfg.top==='tee-green'||cfg.top==='polo');
-      var topMaxY=(cfg.top==='shirt-yellow')?508:404;
-
+      var sheets=layerSheets();
+      if(!sheets)return;
       for(var f=0;f<4;f++){
         var sx=f*CELL_W;
         scratchCtx.clearRect(0,0,CELL_W,CELL_H);
-        /* 1. Persona base 2000s */
-        scratchCtx.drawImage(baseHolder,sx,0,CELL_W,CELL_H,0,0,CELL_W,CELL_H);
-        var frameImg=scratchCtx.getImageData(0,0,CELL_W,CELL_H);
-        var fd=frameImg.data;
-        var baseCopy=new Uint8ClampedArray(fd);
-
-        /* 2. Pantalón / Shorts Stüssy (y: 382..652) */
-        if(botOwner!==mKey){
-          var bd=botHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
-          for(var y=382;y<652;y++){
-            for(var x=0;x<CELL_W;x++){
-              var k=(y*CELL_W+x)*4;
-              if(bd[k+3]>30){
-                var br=bd[k],bg=bd[k+1],bb=bd[k+2];
-                if(cfg.bottom==='shorts-black'&&lightSkinModel&&y>496&&y<610&&isSkinPixel(br,bg,bb)){
-                  br=Math.min(238,Math.round(br*1.36+22));
-                  bg=Math.min(214,Math.round(bg*1.42+24));
-                  bb=Math.min(198,Math.round(bb*1.48+26));
-                }
-                fd[k]=br;fd[k+1]=bg;fd[k+2]=bb;fd[k+3]=bd[k+3];
-              }else if(y>412){
-                fd[k+3]=0;
-              }
-            }
-          }
-        }
-
-        /* 3. Zapatillas Skate (y: 648..720) */
-        if(shoeOwner!==mKey){
-          var sd=shoeHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
-          for(var y2=648;y2<CELL_H;y2++){
-            for(var x2=0;x2<CELL_W;x2++){
-              var k2=(y2*CELL_W+x2)*4;
-              if(sd[k2+3]>20||y2>660){
-                fd[k2]=sd[k2];fd[k2+1]=sd[k2+1];fd[k2+2]=sd[k2+2];fd[k2+3]=sd[k2+3];
-              }
-            }
-          }
-        }
-
-        /* 4. Prenda superior 100% Stüssy (y: 124..topMaxY) */
-        if(topOwner!==mKey){
-          var td=topHolder.getContext('2d',{willReadFrequently:true}).getImageData(sx,0,CELL_W,CELL_H).data;
-          for(var y3=124;y3<topMaxY;y3++){
-            for(var x3=0;x3<CELL_W;x3++){
-              var k3=(y3*CELL_W+x3)*4;
-              /* En camisetas de manga corta mantener antebrazos reales del modelo */
-              if(shortSleeve&&y3>274&&(x3<96||x3>224))continue;
-              if(y3>356&&(x3<90||x3>230))continue;
-              /* Si el abrigo amarillo baja más que la cintura, dejar solo silueta central del abrigo sobre el pantalón */
-              if(y3>=404&&(x3<84||x3>236))continue;
-              if(td[k3+3]>30){
-                if(y3<146&&isSkinPixel(baseCopy[k3],baseCopy[k3+1],baseCopy[k3+2]))continue;
-                fd[k3]=td[k3];fd[k3+1]=td[k3+1];fd[k3+2]=td[k3+2];fd[k3+3]=td[k3+3];
-              }else if(y3>=150&&y3<384&&x3>=96&&x3<=224){
-                fd[k3+3]=0;
-              }
-            }
-          }
-          /* Reestampar cabeza, cuello y melena trasera real del modelo por encima del cuello de la prenda */
-          for(var y4=0;y4<186;y4++){
-            for(var x4=0;x4<CELL_W;x4++){
-              var k4=(y4*CELL_W+x4)*4;
-              if(baseCopy[k4+3]<40)continue;
-              var hairBack=(f===2&&y4>=128&&y4<182&&x4>106&&x4<214&&(mKey==='varsity'||mKey==='raglan'||baseCopy[k4]<75));
-              if(y4<132||hairBack){
-                fd[k4]=baseCopy[k4];fd[k4+1]=baseCopy[k4+1];fd[k4+2]=baseCopy[k4+2];fd[k4+3]=baseCopy[k4+3];
-              }
-            }
-          }
-        }
-
-        /* 5. Teñido Paint fotorrealista por zona (si no está en Original) */
-        if(cfg.colors.top!=='original')dyeImageData(fd,130,topMaxY,cfg.colors.top,{protectSkin:true});
-        if(cfg.colors.bottom!=='original')dyeImageData(fd,Math.max(400,cfg.top==='shirt-yellow'?508:402),652,cfg.colors.bottom,{protectSkin:true});
-        if(cfg.colors.shoes!=='original')dyeImageData(fd,650,CELL_H,cfg.colors.shoes,{shoes:true});
-
-        scratchCtx.putImageData(frameImg,0,0);
+        sheets.forEach(function(sh){scratchCtx.drawImage(sh,sx,0,CELL_W,CELL_H,0,0,CELL_W,CELL_H)});
 
         /* 6. Gorras Stüssy Sport y Gafas Y2K reales de Figma sobre la cabeza */
         if(cfg.head!=='none'&&headBoxes[mKey]){
@@ -1279,7 +1234,6 @@
 
         dressedCtx.drawImage(scratchCanvas,sx,0);
       }
-      limpiaBordes(dressedCtx,dressedCanvas.width,dressedCanvas.height,3);
     }
 
     /* quita los restos claros que deja un recorte en el borde: miran a un píxel transparente y son casi blancos */
@@ -1864,7 +1818,7 @@
       b.addEventListener('pointerenter',function(){pre(b)});
       b.addEventListener('click',function(){
         var t=++turno,i=pre(b);bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});nom.textContent=b.title;
-        function pon(){if(t!==turno)return;cara.src=i.src;cara.classList.remove('cambia');void cara.offsetWidth;cara.classList.add('cambia')}
+        function pon(){if(t===turno)cara.src=i.src}
         if(i.decode)i.decode().then(pon,pon);else i.onload=pon;
       });
     });
@@ -1905,4 +1859,80 @@
     });
     pinta();
   });
+})();
+
+/* ---------- 14. grunge: cada pieza del módulo de más vendidos salta al pasar el ratón ---------- */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var P=[
+    '3.25% 13.85%,6.88% 11.85%,10.94% 9.85%,15.62% 9.48%,18.75% 10.22%,22.62% 9.63%,25.75% 10.52%,27.5% 12.44%,32.62% 13.56%,30.94% 20.44%,26.5% 20.52%,27.12% 29.63%,27.5% 35.26%,27.81% 38.67%,18.75% 38.37%,8.12% 37.93%,8.62% 29.48%,9.88% 20.44%,5.0% 20.44%',
+    '39.38% 38.52%,41.38% 35.41%,42.62% 29.63%,45.0% 19.85%,47.0% 15.19%,49.69% 13.93%,48.62% 11.85%,49.38% 9.63%,51.75% 5.56%,54.12% 4.74%,56.38% 5.78%,59.06% 11.26%,58.75% 13.33%,61.56% 14.07%,61.38% 11.85%,62.75% 8.0%,65.31% 5.04%,67.62% 4.89%,70.12% 6.67%,71.88% 11.85%,71.38% 13.93%,74.25% 15.56%,73.38% 14.81%,74.5% 13.78%,74.25% 10.37%,77.0% 5.93%,79.5% 4.89%,81.88% 5.56%,84.38% 10.37%,84.5% 12.44%,88.0% 14.81%,89.38% 19.63%,91.38% 29.63%,93.0% 35.41%,93.75% 38.74%,87.5% 40.22%,81.25% 39.48%,79.38% 39.56%,74.62% 39.56%,74.38% 40.22%,68.12% 39.41%,61.88% 39.7%,61.75% 40.37%,53.12% 39.78%,46.0% 40.22%,45.0% 39.26%,43.75% 39.85%,39.5% 38.67%',
+    '14.75% 66.07%,15.75% 64.96%,20.31% 65.48%,20.88% 66.67%,24.69% 70.52%,26.12% 70.67%,28.25% 73.33%,29.88% 77.04%,31.25% 80.74%,32.25% 85.93%,33.75% 93.48%,33.75% 94.44%,31.13% 96.07%,29.88% 95.04%,27.25% 90.74%,26.5% 92.96%,19.5% 93.48%,16.12% 93.48%,10.12% 92.74%,9.25% 90.89%,6.25% 96.22%,2.75% 94.81%,2.62% 93.48%,3.88% 88.15%,6.25% 78.89%,8.75% 71.48%,10.0% 70.74%,10.75% 71.26%,14.75% 67.56%',
+    '41.75% 49.48%,42.75% 46.81%,44.5% 45.7%,47.0% 45.33%,49.38% 45.93%,51.0% 47.41%,51.88% 49.48%,52.12% 66.67%,52.12% 85.19%,51.75% 92.22%,50.5% 94.81%,48.25% 96.15%,45.5% 96.3%,43.25% 95.19%,41.75% 92.59%,41.12% 87.41%,41.38% 66.67%',
+    '73.0% 49.26%,73.75% 48.3%,78.44% 49.04%,84.88% 47.78%,85.75% 49.78%,88.75% 52.74%,90.38% 58.52%,92.25% 68.89%,92.88% 77.63%,87.5% 79.41%,84.06% 80.15%,81.25% 80.74%,78.12% 83.33%,78.5% 86.3%,79.5% 91.11%,80.62% 95.04%,83.75% 99.26%,81.25% 99.63%,68.75% 99.63%,66.25% 88.15%,63.75% 77.41%,63.62% 72.96%,64.69% 65.19%,66.38% 60.37%,70.0% 53.19%',
+    '78.12% 83.11%,97.06% 76.89%,99.06% 77.04%,100.0% 80.0%,100.0% 90.37%,81.06% 95.04%,80.0% 94.81%',
+    '23.75% 11.85%,25.75% 9.48%,24.25% 5.93%,27.5% 6.52%,30.81% 2.22%,31.56% 5.78%,33.75% 4.59%,33.44% 7.56%,35.94% 7.04%,34.25% 9.85%,36.38% 10.59%,34.75% 11.7%,36.88% 14.81%,32.5% 13.48%,29.88% 15.19%,29.38% 13.19%,26.25% 14.22%,27.5% 11.85%',
+    '86.12% 5.93%,89.25% 6.67%,89.38% 4.07%,91.0% 5.93%,92.12% 2.59%,93.12% 5.19%,93.88% 4.74%,94.06% 7.04%,96.25% 6.81%,95.12% 8.89%,96.75% 10.0%,95.0% 10.74%,97.06% 13.48%,93.75% 12.59%,91.38% 11.85%,89.38% 13.78%,89.5% 11.7%,86.12% 11.26%,87.81% 9.48%',
+    '28.0% 51.85%,31.56% 51.85%,31.56% 49.78%,33.44% 51.11%,35.0% 46.81%,35.94% 50.96%,37.38% 49.78%,37.5% 52.44%,40.75% 51.85%,38.75% 54.44%,40.94% 55.41%,38.88% 56.3%,41.12% 59.85%,36.88% 58.52%,34.69% 59.11%,33.75% 58.52%,31.56% 61.11%,31.56% 57.78%,27.81% 57.78%,30.0% 55.41%',
+    '57.19% 48.0%,61.88% 49.04%,61.88% 46.3%,63.25% 48.15%,64.88% 42.96%,65.31% 47.78%,67.5% 46.37%,66.88% 49.48%,70.31% 48.89%,68.75% 51.26%,70.62% 52.22%,68.62% 53.19%,70.75% 56.67%,66.25% 54.96%,64.69% 56.3%,63.88% 54.67%,61.38% 57.26%,60.94% 53.93%,57.0% 54.96%,59.69% 51.85%',
+    '2.19% 63.85%,5.31% 64.15%,5.19% 62.22%,6.75% 63.56%,8.44% 59.41%,8.75% 62.96%,10.31% 62.59%,10.12% 64.81%,12.38% 64.67%,10.75% 66.67%,11.88% 67.78%,10.62% 68.52%,13.12% 71.11%,9.38% 70.0%,7.62% 71.11%,7.0% 69.78%,5.62% 71.85%,5.31% 68.89%,2.06% 69.48%,4.25% 67.04%'
+  ];
+  [].forEach.call(document.querySelectorAll('#stussy-grunge .plate > img[src*="grunge-best"]'),function(img){
+    var box=img.parentNode;box.classList.add('saltos');
+    P.forEach(function(p){
+      var pts=p.split(',').map(function(c){return c.trim().split(' ').map(parseFloat)});
+      var xs=pts.map(function(c){return c[0]}),ys=pts.map(function(c){return c[1]});
+      var o=((Math.min.apply(0,xs)+Math.max.apply(0,xs))/2)+'% '+((Math.min.apply(0,ys)+Math.max.apply(0,ys))/2)+'%';
+      var i=document.createElement('span'),b=document.createElement('span');
+      i.className='salto';i.setAttribute('aria-hidden','true');i.style.transformOrigin=o;
+      b.style.clipPath='polygon('+p+')';b.style.backgroundImage='url("'+img.getAttribute('src')+'")';
+      b.addEventListener('click',function(){img.click()});
+      i.appendChild(b);box.appendChild(i);
+    });
+  });
+})();
+
+/* ---------- 15. pictogramas: la retícula se construye delante de ti ---------- */
+(function(){
+  var img=document.querySelector('#pictogramas .laminas img[src*="picto-reticula"]');if(!img)return;
+  var EN=document.documentElement.lang==='en';
+  var T=EN?{h:'Construction grid.',l:img.alt,r:'Replay',n:'Example: Dizziness, built on the Ø40 circle.',d:[
+      ['48 × 48 px','40 × 40 live area: 4 px margin on each side.'],['Keylines','Ø40 circle, 36 square, 32 × 40 vertical and 40 × 32 horizontal.'],
+      ['4 px stroke','Details from 1 to 3 px. Round caps.'],['5 px head radius, 7 px shoulder','Round shapes overshoot the keyline by 1–2 px.']]}
+    :{h:'Retícula de construcción.',l:img.alt,r:'Repetir',n:'Ejemplo: Mareo, construido sobre el círculo Ø40.',d:[
+      ['48 × 48 px','Área viva de 40 × 40: 4 px de margen por lado.'],['Keylines','Círculo Ø40, cuadrado 36, vertical 32 × 40 y horizontal 40 × 32.'],
+      ['Trazo 4 px','Detalles de 1 a 3 px. Terminación redonda.'],['Cabeza de 5 px de radio, hombro de 7','Las formas redondas rebasan 1–2 px la keyline.']]};
+  var ICO=[
+    [4,'M24 41C31.1797 41 37 35.1797 37 28C37 20.8203 31.1797 15 24 15C16.8203 15 11 20.8203 11 28C11 35.1797 16.8203 41 24 41Z'],
+    [3,'M22.3 26C22.3 26.5538 22.1358 27.0952 21.8281 27.5556C21.5205 28.0161 21.0832 28.3749 20.5715 28.5869C20.0599 28.7988 19.4969 28.8542 18.9538 28.7462C18.4106 28.6382 17.9117 28.3715 17.5201 27.9799C17.1285 27.5883 16.8619 27.0894 16.7538 26.5463C16.6458 26.0031 16.7012 25.4401 16.9132 24.9285C17.1251 24.4169 17.484 23.9796 17.9444 23.6719C18.4049 23.3642 18.9462 23.2 19.5 23.2'],
+    [3,'M25.7 26C25.7 25.4462 25.8642 24.9049 26.1719 24.4444C26.4796 23.984 26.9169 23.6251 27.4285 23.4132C27.9401 23.2012 28.5031 23.1458 29.0463 23.2538C29.5894 23.3619 30.0883 23.6285 30.4799 24.0201C30.8715 24.4117 31.1382 24.9106 31.2462 25.4538C31.3542 25.9969 31.2988 26.5599 31.0869 27.0715C30.8749 27.5832 30.5161 28.0205 30.0556 28.3281C29.5952 28.6358 29.0538 28.8 28.5 28.8'],
+    [2,'M18.5 34C20.3333 32.3333 22.1667 32.3333 24 34C25.8333 35.6667 27.6667 35.6667 29.5 34'],
+    [2,'M7 13.3796C10.3471 8.60049 15.4556 5.34669 21.2016 4.334C26.9477 3.32131 32.8608 4.63267 37.64 7.97961'],
+    [2,'M36.94 4.03961L37.64 7.97961L33.7 8.66961']];
+  var guias=['M0 0H48V48H0Z','M0 0L48 48','M48 0L0 48','M24 0V48','M0 24H48'];
+  var keys=['M4 24a20 20 0 1 0 40 0a20 20 0 1 0-40 0','M6 6H42V42H6Z','M8 4H40V44H8Z','M4 8H44V40H4Z'];
+  function ruta(c,d,i,extra){return '<path class="'+c+'" pathLength="1" style="--i:'+i+(extra||'')+'" d="'+d+'"/>'}
+  var anc='';
+  ICO.forEach(function(p){
+    var prev;
+    p[1].match(/[MCL][^MCLZ]+/g).forEach(function(s){
+      var n=s.slice(1).trim().split(/\s+/).map(Number),end=n.slice(-2);
+      if(s[0]==='C'){anc+='<path class="ma" d="M'+prev+'L'+n.slice(0,2)+'M'+end+'L'+n.slice(2,4)+'"/><circle class="pt" cx="'+n[0]+'" cy="'+n[1]+'" r=".3"/><circle class="pt" cx="'+n[2]+'" cy="'+n[3]+'" r=".3"/>'}
+      anc+='<rect class="nd" x="'+(end[0]-.5)+'" y="'+(end[1]-.5)+'" width="1" height="1"/>';
+      prev=end;
+    });
+  });
+  var fig=document.createElement('figure');fig.className='reticula';fig.setAttribute('aria-label',T.l);
+  fig.innerHTML='<div class="ret-in"><h3>'+T.h+'</h3><div class="ret-dib"><svg viewBox="-1 -1 50 50" aria-hidden="true">'
+    +guias.map(function(d,i){return ruta('gu',d,i)}).join('')+keys.map(function(d,i){return ruta('ke',d,i)}).join('')
+    +ICO.map(function(p,i){return ruta('ic',p[1],i,';--w:'+p[0])}).join('')+'<g class="anc">'+anc+'</g></svg><p>'+T.n+'</p></div>'
+    +'<dl>'+T.d.map(function(x,i){return '<div style="--i:'+i+'"><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'
+    +'<button type="button">'+T.r+'</button></div>';
+  img.replaceWith(fig);
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!window.IntersectionObserver)return;
+  fig.classList.add('espera');
+  function arranca(){fig.classList.remove('espera','va');void fig.offsetWidth;fig.classList.add('va')}
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();arranca()}},{threshold:.55});
+  io.observe(fig);
+  fig.querySelector('button').addEventListener('click',arranca);
 })();
